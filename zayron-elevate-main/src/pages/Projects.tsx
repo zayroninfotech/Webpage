@@ -9,7 +9,8 @@ import imgConnect   from "@/assets/prod-zayroconnect.png";
 import imgDeck      from "@/assets/prod-zayrodeck.png";
 import imgInvoice   from "@/assets/prod-zayro-invoice.png";
 import imgPlay      from "@/assets/prod-zayroplay.png";
-import imgSuite     from "@/assets/prod-zayrosuite.png";
+import imgLogX      from "@/assets/prod-zayrologx.png";
+import imgAcademy   from "@/assets/prod-zayroacademy.png";
 
 const heroStats = [
   { icon: Rocket,    label: "Innovate", sub: "Faster" },
@@ -38,17 +39,19 @@ const products = [
     tagline: "People. Process.\nProgress.",
   },
   {
-    id: "03", image: imgDeck, status: "On Going",
+    id: "03", image: imgDeck, status: "Live",
     category: "FILE SHARING PLATFORM",
     title: "ZayroDeck",
+    url: "https://zayrodesk.tech/",
     description: "Enterprise-grade secure file sharing platform designed for teams and organizations. Enables controlled document distribution, secure access management, and seamless collaboration.",
     tags: ["File Sharing", "Security", "Cloud Storage", "Collaboration"],
     tagline: "Secure Sharing\nFor Stronger Teams",
   },
   {
-    id: "04", image: imgInvoice, status: "On Going",
+    id: "04", image: imgInvoice, status: "Live",
     category: "INVOICE MANAGEMENT",
     title: "ZayroInvoice",
+    url: "https://zayroinvoice.com/",
     description: "Comprehensive invoice creation and management application for businesses. Streamlines billing workflows, tracks payment status, generates professional invoices, and provides financial reporting.",
     tags: ["Invoicing", "Finance", "Reporting", "Business"],
     tagline: "Billing Made Simple\nFor Growing Businesses",
@@ -63,12 +66,21 @@ const products = [
     tagline: "Play. Build. Innovate.",
   },
   {
-    id: "06", image: imgSuite, status: "On Going",
-    category: "AI TOOLS SUITE",
-    title: "ZayroSuite",
-    description: "A curated AI tools suite that brings together a collection of powerful artificial intelligence utilities. Complements ZayroDocX, providing specialized AI capabilities for targeted business use cases.",
-    tags: ["AI Suite", "Automation", "Productivity", "Enterprise"],
-    tagline: "All Your AI Tools\nIn One Place",
+    id: "06", image: imgLogX, fit: "contain", status: "On Going",
+    category: "GMP EQUIPMENT LOGBOOK",
+    title: "ZayroLogX",
+    description: "Electronic GMP equipment logbook and compliance management system. Records equipment and analytical column usage, assigns instruments to people, enforces 21 CFR password policy, and keeps a full audit trail with reports ready for inspection.",
+    tags: ["GMP", "21 CFR", "Audit Trail", "Pharma"],
+    tagline: "Trace. Review.\nControl. Improve.",
+  },
+  {
+    id: "07", image: imgAcademy, fit: "contain", status: "Live",
+    category: "LEARNING PLATFORM",
+    title: "ZayroAcademy",
+    url: "https://zayroacademy.tech/",
+    description: "A learning platform for building practical skills in coding, office tools and workplace communication. Short video lessons, clear notes and practice, with chapter exams and certificates anyone can verify.",
+    tags: ["E-Learning", "Certification", "Courses", "Exams"],
+    tagline: "Learn Properly.\nGet Certified.",
   },
 ];
 
@@ -106,7 +118,7 @@ const Projects = () => {
               {/* Description */}
               <p className="text-slate-500 text-[0.95rem] leading-relaxed mb-8 max-w-[480px]">
                 Internally built enterprise applications — from ZayroDocX with 50+ AI tools
-                to ZayroConnect HRMS, ZayroDeck, ZayroInvoice, ZayroPlay, and ZayroSuite
+                to ZayroConnect HRMS, ZayroDeck, ZayroInvoice, ZayroPlay, ZayroLogX, and ZayroAcademy
                 — designed to help businesses work smarter, faster, and grow stronger.
               </p>
 
@@ -210,7 +222,9 @@ const Projects = () => {
                       src={product.image}
                       alt={product.title}
                       loading="lazy"
-                      className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-700"
+                      className={`w-full h-full object-center group-hover:scale-[1.04] transition-transform duration-700 ${
+                        "fit" in product && product.fit === "contain" ? "object-contain" : "object-cover"
+                      }`}
                     />
                   </div>
 
