@@ -2,19 +2,19 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness, Check, Code2, Combine, Crop, Droplets, Eraser, ExternalLink,
-  EyeOff, FileArchive, FileImage, FileMinus, FileOutput, FileText, Image as ImageIcon, ImagePlus, Languages, ListOrdered,
-  Lock, LockKeyhole, LockOpen, MessagesSquare, Minimize2, PenLine, Play, Presentation, ReceiptText, RotateCw, ScanFace,
-  ScanText, Scaling, Search, Sheet, ShoppingBag, Sparkles, Split, Stamp, Layers, Gauge, ShieldCheck, ArrowRightLeft, Rocket, type LucideIcon,
+  ArrowLeft, ArrowRightLeft, ArrowUpRight, BriefcaseBusiness, Check, CheckCircle2, Code2, Combine, Crop, Droplets, Eraser,
+  EyeOff, FileArchive, FileImage, FileMinus, FileOutput, FileText, Gauge, Image as ImageIcon, ImagePlus, Languages,
+  Layers, ListOrdered, Lock, LockOpen, MessagesSquare, Minimize2, PenLine, Presentation, ReceiptText, RotateCw, Rocket,
+  ScanFace, ScanText, Scaling, Search, Sheet, ShieldCheck, ShoppingBag, Sparkles, Split, Stamp, Zap, type LucideIcon,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { tools } from "@/data/zayrodocxTools";
 import hero from "@/assets/zayrodocx-detail-hero-v2.png";
-import detail from "@/assets/zayrodocx-detail-hero.png";
 
 const LIVE_URL = "https://www.zayrodocx.com/";
 const EASE = [0.22, 1, 0.36, 1] as const;
+const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63946]";
 
 const toolFilters = [
   { id: "all", label: "All", icon: Layers, categories: null as string[] | null },
@@ -63,31 +63,47 @@ const toolIcons: Record<string, LucideIcon> = {
 };
 
 const demos = [
-  { title: "OCR PDF", headline: "Turn a scan into searchable text.", body: "OCR reads photographed and scanned pages while keeping the original page layout.", video: "/zayrodocx/ocr.mp4", poster: "/zayrodocx/ocr_poster.jpg" },
-  { title: "Merge PDF", headline: "Bring every page together.", body: "Add PDFs, reorder them, then export one clean file.", video: "/zayrodocx/merge.mp4", poster: "/zayrodocx/merge_poster.jpg" },
-  { title: "AI Summarizer", headline: "Get to the point faster.", body: "Find the key points of a long document and jump back to their source pages.", video: "/zayrodocx/ai_summariser.mp4", poster: "/zayrodocx/ai_summariser_poster.jpg" },
+  {
+    tab: "OCR", label: "Scan to searchable", title: "Make scanned documents searchable",
+    body: "OCR reads photographed and scanned pages while keeping the original page layout, so the text becomes selectable and searchable.",
+    points: ["Works on photographed and scanned pages", "Preserves the original page layout", "Text becomes selectable, searchable and editable"],
+    video: "/zayrodocx/ocr.mp4", poster: "/zayrodocx/ocr_poster.jpg",
+  },
+  {
+    tab: "Merge PDF", label: "Merge", title: "Bring every page together",
+    body: "Add PDFs, reorder them, then export one clean file.",
+    points: ["Add several PDFs at once", "Reorder files before you export", "Download one clean merged file"],
+    video: "/zayrodocx/merge.mp4", poster: "/zayrodocx/merge_poster.jpg",
+  },
+  {
+    tab: "AI Summarizer", label: "Summarize", title: "Get to the point faster",
+    body: "Find the key points of a long document and jump back to their source pages.",
+    points: ["Key points from long documents", "Jump back to the source pages", "Spend less time reading"],
+    video: "/zayrodocx/ai_summariser.mp4", poster: "/zayrodocx/ai_summariser_poster.jpg",
+  },
 ];
 
-const capabilities = [
-  { icon: FileText, label: "PDF and Office conversion" },
-  { icon: ImageIcon, label: "Image editing" },
-  { icon: Sparkles, label: "OCR and AI" },
-  { icon: LockKeyhole, label: "Document security" },
-];
-
-const journey = [
-  "Combine, split and edit PDF pages",
-  "Convert between PDFs, Office files and images",
-  "Search scans with OCR and summarize content",
+const strip = [
+  { icon: Zap, label: "New tools added regularly" },
+  { icon: Check, label: "No account required for basic tools" },
+  { icon: FileText, label: "PDF, Word, Excel, PPT & image support" },
+  { icon: ScanText, label: "OCR for Scanned Documents" },
 ];
 
 const steps = [
-  { title: "Upload", body: "Choose a PDF, Office file, image or scan." },
-  { title: "Work", body: "Pick a tool and set up the result you need." },
-  { title: "Download", body: "Save your finished file from the browser." },
+  { n: "01", name: "Upload", title: "Drop in your file", body: "Drag in a PDF, Word file, spreadsheet, image or scan. No account needed for most tools." },
+  { n: "02", name: "Configure", title: "Choose your tool", body: "Choose a tool — convert, compress, merge, OCR or summarize — and configure what you need." },
+  { n: "03", name: "Export", title: "Download the result", body: "Get your finished file back in seconds, ready to download or share." },
 ];
 
-const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63946]";
+const workList = ["upload.pdf", "contract-final.docx", "scan_0142.jpg", "invoice_aug.pdf"];
+
+const Eyebrow = ({ children, light = false }: { children: string; light?: boolean }) => (
+  <p className={`flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.22em] ${light ? "text-[#ff7079]" : "text-[#E63946]"}`}>
+    <span className={`h-px w-6 ${light ? "bg-[#ff7079]" : "bg-[#E63946]"}`} aria-hidden="true" />
+    {children}
+  </p>
+);
 
 const reveal = {
   initial: { opacity: 0, y: 22 },
@@ -120,154 +136,68 @@ export default function ZayroDocX() {
       <main className="pt-24">
         {/* HERO */}
         <section className="bg-white">
-          <div className="container mx-auto px-4 lg:px-8 pt-8 pb-16 lg:pt-10 lg:pb-24">
-            <Link to="/projects" className={`inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#141414] transition-colors ${focusRing}`}>
+          <div className="container mx-auto px-4 pb-8 pt-6 lg:px-8 lg:pb-10 lg:pt-6">
+            <Link to="/projects" className={`inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors hover:text-[#141414] ${focusRing}`}>
               <ArrowLeft size={16} /> Back to projects
             </Link>
 
-            <div className="mt-8 grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: EASE }}
-                className="lg:col-span-6"
-              >
-                <div className="flex items-center gap-3">
-                  <img src="/zayrodocx/logo-mark-128.png" alt="" className="h-11 w-11 object-contain" />
-                  <div className="leading-tight">
-                    <p className="text-xl font-extrabold tracking-tight">
-                      Zayro<span className="text-[#E63946]">DocX</span>
-                    </p>
-                    <p className="mt-0.5 text-[12px] font-semibold text-slate-500">Smart document workspace</p>
-                  </div>
-                </div>
-
-                <h1 className="mt-8 font-serif font-bold leading-[1.04] tracking-[-0.03em] text-balance" style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}>
-                  Your documents, <span className="text-[#E63946]">working smarter.</span>
+            <div className="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} className="lg:col-span-6">
+                <Eyebrow>Document workspace</Eyebrow>
+                <h1 className="mt-6 font-sans font-extrabold leading-[1.05] tracking-[-0.03em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4.4rem)" }}>
+                  Professional PDF <span className="whitespace-nowrap">&amp; Image Tools</span>
+                  <span className="block text-[#E63946]">All in One Place</span>
                 </h1>
-                <p className="mt-6 max-w-[34rem] text-[1.05rem] leading-[1.7] text-slate-600">
-                  Merge, convert, edit and secure PDFs. Improve images. Extract text and understand long documents with AI. One browser workspace for the work that happens around a file.
+                <p className="mt-6 max-w-[30rem] text-[1.05rem] leading-[1.7] text-slate-600">
+                  Merge, split, compress and convert PDFs. Edit documents, enhance images, and extract text with OCR — all in one place.
                 </p>
-
-                <div className="mt-9 flex flex-wrap gap-3">
-                  <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={`group inline-flex h-12 items-center gap-2 rounded-full bg-[#C62F3B] px-7 font-semibold text-white transition-colors hover:bg-[#141414] ${focusRing}`}>
-                    Open ZayroDocX <ExternalLink size={16} />
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex h-12 items-center gap-2 rounded-lg bg-[#E63946] px-6 font-bold text-white transition-colors hover:bg-[#C62F3B] ${focusRing}`}>
+                    <Zap size={17} aria-hidden="true" /> Get Started Free
                   </a>
-                  <a href="#tools" className={`group inline-flex h-12 items-center gap-2 rounded-full border border-slate-300 px-7 font-semibold transition-colors hover:border-[#141414] ${focusRing}`}>
-                    Browse tools <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+                  <a href="#tools" className={`inline-flex h-12 items-center gap-2 rounded-lg border border-slate-300 px-6 font-bold transition-colors hover:border-[#141414] ${focusRing}`}>
+                    Browse tools
                   </a>
                 </div>
-
-                <div className="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-2 text-sm text-slate-600">
-                  <span><strong className="mr-1.5 font-serif text-3xl font-bold text-[#141414]">39</strong>tools</span>
-                  <span><strong className="mr-1.5 font-serif text-3xl font-bold text-[#141414]">31</strong>free to use</span>
-                  <span>Basic tools need no account</span>
+                <div className="mt-9 flex flex-wrap gap-x-12 gap-y-5">
+                  <div>
+                    <p className="text-3xl font-extrabold leading-none tabular-nums">39</p>
+                    <p className="mt-1.5 text-[12px] text-slate-500">Tools Available</p>
+                  </div>
+                  <div>
+                    <p className="text-3xl font-extrabold leading-none tabular-nums">31</p>
+                    <p className="mt-1.5 text-[12px] text-slate-500">Tools Free to Use</p>
+                  </div>
+                  <div>
+                    <p className="text-3xl font-extrabold leading-none text-[#E63946]">AI OCR</p>
+                    <p className="mt-1.5 text-[12px] text-[#C62F3B]">Document Intelligence</p>
+                  </div>
                 </div>
               </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
-                className="lg:col-span-6"
-              >
-                <div className="relative aspect-[4/3.3] overflow-hidden rounded-[28px] bg-slate-100 shadow-[0_30px_60px_-30px_rgba(20,20,20,0.35)]">
+              <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.08, ease: EASE }} className="lg:col-span-6">
+                <div className="relative aspect-[4/3.1] overflow-hidden rounded-[28px] border border-slate-200 bg-slate-50 shadow-[0_30px_60px_-30px_rgba(20,20,20,0.35)]">
                   <img src={hero} alt="Laptop displaying document and image workflows" className="absolute inset-0 h-full w-full object-cover object-center" />
                 </div>
               </motion.div>
             </div>
-
-            <ul className="mt-14 grid gap-x-8 gap-y-4 border-t border-slate-200 pt-8 text-sm font-semibold text-slate-700 sm:grid-cols-2 lg:grid-cols-4">
-              {capabilities.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-3">
-                  <Icon className="text-[#E63946]" size={20} strokeWidth={1.7} aria-hidden="true" />
-                  {label}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
-        {/* JOURNEY */}
-        <section className="bg-[#F6F6F7] py-16 lg:py-24">
-          <div className="container mx-auto grid items-center gap-12 px-4 lg:grid-cols-12 lg:gap-16 lg:px-8">
-            <motion.div {...reveal} className="lg:col-span-6">
-              <div className="overflow-hidden rounded-[24px]">
-                <img src={detail} alt="Documents and images being organized in a digital workspace" loading="lazy" className="aspect-[4/3] w-full object-cover" />
-              </div>
-            </motion.div>
-            <motion.div {...reveal} className="lg:col-span-6">
-              <h2 className="font-serif font-bold leading-[1.06] tracking-[-0.02em] text-balance" style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)" }}>
-                From messy files to finished work.
-              </h2>
-              <p className="mt-6 max-w-xl leading-[1.7] text-slate-600">
-                The same workspace covers the full document journey: organize pages, convert formats, protect sensitive information, and use AI when you need answers from a file.
-              </p>
-              <ul className="mt-8 border-t border-slate-300">
-                {journey.map((item) => (
-                  <li key={item} className="flex items-start gap-3 border-b border-slate-300 py-4 font-medium">
-                    <Check className="mt-1 shrink-0 text-[#E63946]" size={18} strokeWidth={2.5} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* DEMOS */}
-        <section id="demos" className="scroll-mt-28 bg-white py-16 lg:py-24">
-          <div className="container mx-auto px-4 lg:px-8">
-            <motion.div {...reveal} className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <h2 className="font-serif font-bold leading-[1.06] tracking-[-0.02em]" style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)" }}>
-                  See ZayroDocX in action.
-                </h2>
-                <p className="mt-3 text-slate-600">Watch real product demonstrations from the ZayroDocX application.</p>
-              </div>
-              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 font-semibold text-[#C62F3B] hover:underline underline-offset-4 ${focusRing}`}>
-                Try the live product <ArrowUpRight size={16} />
-              </a>
-            </motion.div>
-
-            <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-7">
-                <div className="overflow-hidden rounded-[24px] border border-slate-200 bg-slate-100 shadow-[0_24px_50px_-30px_rgba(20,20,20,0.35)]">
-                  <video key={demo.video} controls playsInline preload="metadata" poster={demo.poster} aria-label={`${demo.title} product demonstration`} className="aspect-video w-full bg-slate-100 object-contain">
-                    <source src={demo.video} type="video/mp4" />
-                    Your browser does not support video.
-                  </video>
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-center lg:col-span-5">
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a demonstration">
-                  {demos.map((item, index) => (
-                    <button
-                      key={item.title}
-                      type="button"
-                      onClick={() => setActiveDemo(index)}
-                      aria-pressed={activeDemo === index}
-                      className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${focusRing} ${
-                        activeDemo === index ? "bg-[#141414] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                      }`}
-                    >
-                      {item.title}
-                    </button>
-                  ))}
-                </div>
-                <h3 className="mt-8 font-serif text-3xl font-bold leading-tight tracking-[-0.01em] lg:text-4xl">{demo.headline}</h3>
-                <p className="mt-4 leading-[1.7] text-slate-600">{demo.body}</p>
-                <a href="/zayrodocx/overview.mp4" target="_blank" rel="noopener noreferrer" className={`mt-8 inline-flex w-fit items-center gap-2 text-sm font-bold underline decoration-[#E63946] decoration-2 underline-offset-4 ${focusRing}`}>
-                  <Play size={16} /> Watch the full overview video
-                </a>
-              </div>
-            </div>
-          </div>
+        {/* FEATURE STRIP */}
+        <section className="border-y border-slate-200 bg-slate-50" aria-label="Highlights">
+          <ul className="container mx-auto grid gap-x-8 gap-y-3 px-4 py-4 text-[13px] text-slate-600 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+            {strip.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center justify-center gap-2.5">
+                <Icon size={15} className="shrink-0 text-[#E63946]" aria-hidden="true" />
+                {label}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* TOOLS */}
-        <section id="tools" className="scroll-mt-24 border-t border-slate-200 bg-white py-16 lg:py-24">
+        <section id="tools" className="scroll-mt-24 bg-white py-10 lg:py-14">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
@@ -354,33 +284,130 @@ export default function ZayroDocX() {
             )}
 
             <div className="mt-6 text-center">
-              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 font-bold text-[#C62F3B] hover:underline underline-offset-4 ${focusRing}`}>
+              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 font-bold text-[#C62F3B] underline-offset-4 hover:underline ${focusRing}`}>
                 Open the full app <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
         </section>
 
-        {/* STEPS */}
-        <section className="bg-white py-16 lg:py-24">
+        {/* SEE IT IN ACTION */}
+        <section id="demos" className="scroll-mt-24 border-t border-slate-200 bg-slate-50 py-10 lg:py-14">
           <div className="container mx-auto px-4 lg:px-8">
-            <motion.h2 {...reveal} className="font-serif font-bold leading-[1.06] tracking-[-0.02em]" style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)" }}>
-              Three steps from file to result.
-            </motion.h2>
-            <ol className="mt-10 grid border-t border-slate-300 md:grid-cols-3">
+            <motion.div {...reveal}>
+              <Eyebrow>See it in action</Eyebrow>
+              <h2 className="mt-5 max-w-2xl font-sans font-extrabold leading-[1.1] tracking-[-0.02em]" style={{ fontSize: "clamp(1.9rem, 3.4vw, 2.75rem)" }}>
+                Built to feel like part of your workflow
+              </h2>
+              <p className="mt-3 text-slate-600">A closer look at three tools people reach for the most.</p>
+            </motion.div>
+
+            <div className="mt-6 inline-flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1" role="group" aria-label="Choose a demonstration">
+              {demos.map((item, index) => (
+                <button
+                  key={item.tab}
+                  type="button"
+                  onClick={() => setActiveDemo(index)}
+                  aria-pressed={activeDemo === index}
+                  className={`rounded-md px-4 py-2 text-sm font-bold transition-colors ${focusRing} ${
+                    activeDemo === index ? "bg-[#E63946] text-white" : "text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  {item.tab}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-6 grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
+              <div className="lg:col-span-5">
+                <Eyebrow>{demo.label}</Eyebrow>
+                <h3 className="mt-4 font-sans text-[1.75rem] font-extrabold leading-tight tracking-[-0.01em] lg:text-[2rem]">{demo.title}</h3>
+                <p className="mt-4 leading-[1.7] text-slate-600">{demo.body}</p>
+                <ul className="mt-6 space-y-3">
+                  {demo.points.map((point) => (
+                    <li key={point} className="flex items-start gap-3 text-sm font-medium text-slate-700">
+                      <Check size={16} className="mt-0.5 shrink-0 text-[#E63946]" strokeWidth={3} aria-hidden="true" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <a href="/zayrodocx/overview.mp4" target="_blank" rel="noopener noreferrer" className={`mt-8 inline-flex items-center gap-2 text-sm font-bold underline decoration-[#E63946] decoration-2 underline-offset-4 ${focusRing}`}>
+                  Watch the full overview video
+                </a>
+              </div>
+              <div className="lg:col-span-7">
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+                  <video key={demo.video} controls playsInline preload="metadata" poster={demo.poster} aria-label={`${demo.tab} product demonstration`} className="aspect-video w-full bg-slate-100 object-contain">
+                    <source src={demo.video} type="video/mp4" />
+                    Your browser does not support video.
+                  </video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* HOW IT WORKS */}
+        <section className="bg-white py-10 lg:py-14">
+          <div className="container mx-auto px-4 lg:px-8">
+            <motion.div {...reveal}>
+              <Eyebrow>How it works</Eyebrow>
+              <h2 className="mt-5 max-w-xl font-sans font-extrabold leading-[1.1] tracking-[-0.02em]" style={{ fontSize: "clamp(1.9rem, 3.4vw, 2.75rem)" }}>
+                Three steps. No learning curve.
+              </h2>
+            </motion.div>
+            <ol className="mt-7 grid gap-4 md:grid-cols-3">
               {steps.map((step, i) => (
                 <motion.li
-                  key={step.title}
+                  key={step.n}
                   {...reveal}
                   transition={{ duration: 0.55, delay: i * 0.07, ease: EASE }}
-                  className="py-8 md:pr-8 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:pl-8 border-slate-300"
+                  className="rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#E63946]/40"
                 >
-                  <span className="font-serif text-5xl font-bold leading-none text-[#E63946]">{i + 1}</span>
-                  <h3 className="mt-5 font-serif text-2xl font-bold">{step.title}</h3>
-                  <p className="mt-2 text-slate-600">{step.body}</p>
+                  <p className="font-mono text-[12px] font-bold text-[#E63946]">{step.n} — {step.name}</p>
+                  <h3 className="mt-4 text-xl font-extrabold">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.body}</p>
                 </motion.li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* BUILT FOR EVERYDAY USE */}
+        <section className="bg-white pb-10 lg:pb-14">
+          <div className="container mx-auto px-4 lg:px-8">
+            <motion.div {...reveal} className="grid items-center gap-10 rounded-3xl bg-[#0F0F10] p-8 text-white sm:p-12 lg:grid-cols-2 lg:gap-16 lg:p-14">
+              <div>
+                <Eyebrow light>Built for everyday use</Eyebrow>
+                <h2 className="mt-5 font-sans font-extrabold leading-[1.1] tracking-[-0.02em]" style={{ fontSize: "clamp(1.8rem, 3.2vw, 2.6rem)" }}>
+                  Works the way you already work
+                </h2>
+                <p className="mt-5 max-w-md leading-[1.7] text-slate-300">
+                  No installs, no plugins, no learning curve. Open your browser, drop in a file, and get your result. Basic tools work without an account.
+                </p>
+                <ul className="mt-7 space-y-3.5">
+                  {["No account required for basic tools", "Works in any modern browser, nothing to install", "Original formatting is preserved on conversion"].map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-sm text-slate-200">
+                      <CheckCircle2 size={18} className="shrink-0 text-[#ff7079]" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 font-mono text-sm" aria-label="Example of processed files">
+                <ul>
+                  {workList.map((file) => (
+                    <li key={file} className="flex items-center justify-between border-b border-white/10 py-4 last:border-b-0">
+                      <span className="text-slate-300">{file}</span>
+                      <span className="flex items-center gap-2 text-[12px] text-slate-400">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> done
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
           </div>
         </section>
       </main>

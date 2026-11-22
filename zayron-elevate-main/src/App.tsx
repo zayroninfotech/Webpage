@@ -14,6 +14,7 @@ import Projects from "./pages/Projects";
 import ZayroDocX from "./pages/ZayroDocX";
 import NotFound from "./pages/NotFound";
 import { LoadingScreen } from "./components/LoadingScreen";
+import { SeoManager } from "./components/SeoManager";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => {
         {loading && <LoadingScreen onDone={() => setLoading(false)} />}
         {!loading && (
           <BrowserRouter>
+            <SeoManager />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/about" element={<About />} />

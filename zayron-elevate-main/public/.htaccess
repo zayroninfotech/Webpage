@@ -1,5 +1,10 @@
 Options -MultiViews
 RewriteEngine On
+# Force https and the non-www host (matches canonical + Search Console property)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.zayron\.in$ [NC]
+RewriteRule ^ https://zayron.in%{REQUEST_URI} [L,R=301]
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.html [QSA,L]
 
