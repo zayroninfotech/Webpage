@@ -5,14 +5,17 @@ import {
   ArrowLeft, ArrowRightLeft, ArrowUpRight, BriefcaseBusiness, Check, CheckCircle2, Code2, Combine, Crop, Droplets, Eraser,
   EyeOff, FileArchive, FileImage, FileMinus, FileOutput, FileText, Gauge, Image as ImageIcon, ImagePlus, Languages,
   Layers, ListOrdered, Lock, LockOpen, MessagesSquare, Minimize2, PenLine, Presentation, ReceiptText, RotateCw, Rocket,
-  ScanFace, ScanText, Scaling, Search, Sheet, ShieldCheck, ShoppingBag, Sparkles, Split, Stamp, Zap, type LucideIcon,
+  ScanFace, ScanText, Scaling, Search, Sheet, ShieldCheck, ShoppingBag, Sparkles, Split, Stamp, Users, Play, type LucideIcon,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { tools } from "@/data/zayrodocxTools";
 import hero from "@/assets/zayrodocx-detail-hero-v2.png";
+import ocrWorkflow from "@/assets/zayrodocx-ocr-workflow.png";
+import imageStudio from "@/assets/zayrodocx-image-studio.png";
+import fileWorkflow from "@/assets/zayrodocx-file-workflow.png";
 
-const LIVE_URL = "https://www.zayrodocx.com/";
+const LIVE_URL = "https://zayrodocx.com/";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63946]";
 
@@ -83,20 +86,33 @@ const demos = [
   },
 ];
 
-const strip = [
-  { icon: Zap, label: "New tools added regularly" },
-  { icon: Check, label: "No account required for basic tools" },
-  { icon: FileText, label: "PDF, Word, Excel, PPT & image support" },
-  { icon: ScanText, label: "OCR for Scanned Documents" },
-];
-
 const steps = [
   { n: "01", name: "Upload", title: "Drop in your file", body: "Drag in a PDF, Word file, spreadsheet, image or scan. No account needed for most tools." },
   { n: "02", name: "Configure", title: "Choose your tool", body: "Choose a tool — convert, compress, merge, OCR or summarize — and configure what you need." },
   { n: "03", name: "Export", title: "Download the result", body: "Get your finished file back in seconds, ready to download or share." },
 ];
 
-const workList = ["upload.pdf", "contract-final.docx", "scan_0142.jpg", "invoice_aug.pdf"];
+const facts = [
+  { label: "Product type", value: "Web application" },
+  { label: "Access", value: "Any modern browser, no install" },
+  { label: "Tools", value: "39 tools, 31 free to use" },
+  { label: "AI features", value: "OCR, summaries, translation, PDF chat" },
+  { label: "Accounts", value: "Not required for basic tools" },
+  { label: "Status", value: "Live" },
+];
+
+const problems = [
+  { icon: Layers, title: "Many separate tools", body: "Teams juggle different sites to merge, convert, compress and sign. ZayroDocX puts them in one workspace." },
+  { icon: ScanText, title: "Scanned, unsearchable files", body: "OCR turns scans and photos into selectable, searchable text while keeping the page layout." },
+  { icon: Sparkles, title: "Long documents", body: "AI tools summarize, translate and answer questions, so people read less and find answers faster." },
+];
+
+const audiences = [
+  { icon: BriefcaseBusiness, title: "Operations & admin", body: "Merge, split, compress and convert everyday paperwork." },
+  { icon: ReceiptText, title: "Finance", body: "Pull fields out of invoices and convert reports to Excel." },
+  { icon: Users, title: "HR & recruiting", body: "Analyze resumes and protect or redact sensitive files." },
+  { icon: ImageIcon, title: "Content & design", body: "Resize, crop, compress and clean up images." },
+];
 
 const Eyebrow = ({ children, light = false }: { children: string; light?: boolean }) => (
   <p className={`flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.22em] ${light ? "text-[#ff7079]" : "text-[#E63946]"}`}>
@@ -105,12 +121,13 @@ const Eyebrow = ({ children, light = false }: { children: string; light?: boolea
   </p>
 );
 
-const reveal = {
-  initial: { opacity: 0, y: 22 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" },
-  transition: { duration: 0.6, ease: EASE },
-};
+const SectionHead = ({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) => (
+  <div>
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h2 className="mt-4 max-w-2xl font-sans font-extrabold leading-[1.1] tracking-[-0.02em]" style={{ fontSize: "clamp(1.8rem, 3.2vw, 2.5rem)" }}>{title}</h2>
+    {lead && <p className="mt-3 max-w-2xl text-slate-600">{lead}</p>}
+  </div>
+);
 
 export default function ZayroDocX() {
   const [filter, setFilter] = useState("all");
@@ -133,79 +150,95 @@ export default function ZayroDocX() {
   return (
     <div className="min-h-screen bg-white text-[#141414] selection:bg-[#E63946] selection:text-white">
       <Navbar />
-      <main className="pt-24">
-        {/* HERO */}
+      <main className="pt-20">
+        {/* OVERVIEW HEADER */}
         <section className="bg-white">
-          <div className="container mx-auto px-4 pb-8 pt-6 lg:px-8 lg:pb-10 lg:pt-6">
-            <Link to="/projects" className={`inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors hover:text-[#141414] ${focusRing}`}>
-              <ArrowLeft size={16} /> Back to projects
-            </Link>
+          <div className="container mx-auto px-4 pb-8 pt-3 lg:px-8">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm font-semibold text-slate-500">
+              <Link to="/projects" className={`inline-flex items-center gap-2 transition-colors hover:text-[#141414] ${focusRing}`}>
+                <ArrowLeft size={16} /> Projects
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-[#141414]">ZayroDocX</span>
+            </nav>
 
-            <div className="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="mt-5 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} className="lg:col-span-6">
-                <Eyebrow>Document workspace</Eyebrow>
-                <h1 className="mt-6 font-sans font-extrabold leading-[1.05] tracking-[-0.03em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4.4rem)" }}>
-                  Professional PDF <span className="whitespace-nowrap">&amp; Image Tools</span>
-                  <span className="block text-[#E63946]">All in One Place</span>
+                <h1 className="font-sans font-extrabold leading-[1.05] tracking-[-0.03em]" style={{ fontSize: "clamp(2.5rem, 5vw, 4.2rem)" }}>
+                  One workspace for every document task.
                 </h1>
-                <p className="mt-6 max-w-[30rem] text-[1.05rem] leading-[1.7] text-slate-600">
-                  Merge, split, compress and convert PDFs. Edit documents, enhance images, and extract text with OCR — all in one place.
+                <p className="mt-3 text-xl font-bold text-[#E63946]">One workspace for PDF, image and AI document tools.</p>
+                <p className="mt-5 max-w-[32rem] leading-[1.7] text-slate-600">
+                  ZayroDocX is a browser-based application for everyday document work. Merge, split, compress and convert PDFs, edit and protect files,
+                  enhance images, and use OCR and AI to read, search and summarize documents.
                 </p>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex h-12 items-center gap-2 rounded-lg bg-[#E63946] px-6 font-bold text-white transition-colors hover:bg-[#C62F3B] ${focusRing}`}>
-                    <Zap size={17} aria-hidden="true" /> Get Started Free
+                    Open application <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
-                  <a href="#tools" className={`inline-flex h-12 items-center gap-2 rounded-lg border border-slate-300 px-6 font-bold transition-colors hover:border-[#141414] ${focusRing}`}>
-                    Browse tools
+                  <a href="#demos" className={`inline-flex h-12 items-center gap-2 rounded-lg border border-slate-300 px-6 font-bold transition-colors hover:border-[#141414] ${focusRing}`}>
+                    <Play size={16} aria-hidden="true" /> Watch the demos
                   </a>
-                </div>
-                <div className="mt-9 flex flex-wrap gap-x-12 gap-y-5">
-                  <div>
-                    <p className="text-3xl font-extrabold leading-none tabular-nums">39</p>
-                    <p className="mt-1.5 text-[12px] text-slate-500">Tools Available</p>
-                  </div>
-                  <div>
-                    <p className="text-3xl font-extrabold leading-none tabular-nums">31</p>
-                    <p className="mt-1.5 text-[12px] text-slate-500">Tools Free to Use</p>
-                  </div>
-                  <div>
-                    <p className="text-3xl font-extrabold leading-none text-[#E63946]">AI OCR</p>
-                    <p className="mt-1.5 text-[12px] text-[#C62F3B]">Document Intelligence</p>
-                  </div>
                 </div>
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.08, ease: EASE }} className="lg:col-span-6">
-                <div className="relative aspect-[4/3.1] overflow-hidden rounded-[28px] border border-slate-200 bg-slate-50 shadow-[0_30px_60px_-30px_rgba(20,20,20,0.35)]">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-slate-200 bg-slate-50 shadow-[0_30px_60px_-30px_rgba(20,20,20,0.35)]">
                   <img src={hero} alt="Laptop displaying document and image workflows" className="absolute inset-0 h-full w-full object-cover object-center" />
                 </div>
               </motion.div>
             </div>
+
+            <dl className="mt-8 grid overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:grid-cols-2 lg:grid-cols-6">
+              {facts.map((f) => (
+                <div key={f.label} className="border-b border-slate-200 px-5 py-4 last:border-b-0 sm:border-r lg:border-b-0 lg:last:border-r-0">
+                  <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">{f.label}</dt>
+                  <dd className="mt-1 text-sm font-bold leading-snug">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        {/* FEATURE STRIP */}
-        <section className="border-y border-slate-200 bg-slate-50" aria-label="Highlights">
-          <ul className="container mx-auto grid gap-x-8 gap-y-3 px-4 py-4 text-[13px] text-slate-600 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-            {strip.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center justify-center gap-2.5">
-                <Icon size={15} className="shrink-0 text-[#E63946]" aria-hidden="true" />
-                {label}
-              </li>
-            ))}
-          </ul>
+        {/* WHAT IT SOLVES */}
+        <section className="border-t border-slate-200 bg-white py-14 lg:py-20">
+          <div className="container mx-auto px-4 lg:px-8">
+            <SectionHead eyebrow="Why it exists" title="What ZayroDocX solves" />
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {problems.map(({ icon: Icon, title, body }) => (
+                <div key={title} className="rounded-2xl border border-slate-200 bg-white p-6">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-[#E63946]"><Icon size={20} aria-hidden="true" /></span>
+                  <h3 className="mt-4 text-lg font-extrabold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
-        {/* TOOLS */}
-        <section id="tools" className="scroll-mt-24 bg-white py-10 lg:py-14">
+        {/* IMAGE-LED WORKFLOWS */}
+        <section className="border-t border-slate-200 bg-[#faf9f7] py-14 lg:py-20">
+          <div className="container mx-auto px-4 lg:px-8">
+            <h2 className="max-w-3xl font-sans text-3xl font-extrabold leading-tight tracking-tight lg:text-5xl">See what happens to the file after you upload it.</h2>
+            <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">ZayroDocX brings document intelligence and image work into the same browser workspace.</p>
+            <div className="mt-10 grid gap-10 lg:grid-cols-2">
+              <article className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_35px_rgba(20,20,20,0.07)]">
+                <img src={ocrWorkflow} alt="Document scanned into a searchable digital page" loading="lazy" className="aspect-video w-full object-cover" />
+                <div className="p-6 lg:p-8"><span className="text-xs font-bold uppercase tracking-[0.18em] text-[#E63946]">Document intelligence</span><h3 className="mt-3 text-2xl font-extrabold">Turn scans into usable information.</h3><p className="mt-3 leading-relaxed text-slate-600">OCR makes photographed pages searchable. AI tools can then summarize, translate, extract invoice details and answer questions about a PDF.</p><a href="#demos" className={`mt-5 inline-flex items-center gap-2 font-bold text-[#E63946] hover:underline ${focusRing}`}>See the OCR demo <ArrowUpRight size={17} /></a></div>
+              </article>
+              <article className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_35px_rgba(20,20,20,0.07)]">
+                <img src={imageStudio} alt="Image editing workspace showing crop and background removal examples" loading="lazy" className="aspect-video w-full object-cover" />
+                <div className="p-6 lg:p-8"><span className="text-xs font-bold uppercase tracking-[0.18em] text-[#E63946]">Image studio</span><h3 className="mt-3 text-2xl font-extrabold">Prepare images for the next step.</h3><p className="mt-3 leading-relaxed text-slate-600">Resize, crop, rotate and compress images. Convert formats, remove backgrounds, blur faces and extract text from pictures.</p><a href="#tools" className={`mt-5 inline-flex items-center gap-2 font-bold text-[#E63946] hover:underline ${focusRing}`}>Explore image tools <ArrowUpRight size={17} /></a></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* TOOL CATALOGUE */}
+        <section id="tools" className="scroll-mt-24 border-t border-slate-200 bg-slate-50 py-14 lg:py-20">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <h2 className="font-sans font-extrabold leading-[1.1] tracking-[-0.02em]" style={{ fontSize: "clamp(1.9rem, 3.4vw, 2.75rem)" }}>
-                  Explore 39 Professional Tools
-                </h2>
-                <p className="mt-2 text-slate-600">Powerful PDF and image tools, all in one place.</p>
-              </div>
+              <SectionHead eyebrow="Capabilities" title="Tool catalogue: 39 tools" lead="Everything the application can do, grouped by task." />
               <div className="flex flex-wrap gap-2" role="group" aria-label="Filter tools">
                 {toolFilters.map(({ id, label, icon: Icon }) => (
                   <button
@@ -213,18 +246,18 @@ export default function ZayroDocX() {
                     type="button"
                     onClick={() => setFilter(id)}
                     aria-pressed={filter === id}
-                    className={`inline-flex h-12 items-center gap-2 rounded-full border px-5 text-[15px] font-bold transition-colors ${focusRing} ${
+                    className={`inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-bold transition-colors ${focusRing} ${
                       filter === id ? "border-[#E63946] bg-[#E63946] text-white" : "border-slate-200 bg-white text-slate-800 hover:border-slate-400"
                     }`}
                   >
-                    {id !== "all" && <Icon size={18} strokeWidth={2} aria-hidden="true" />}
+                    {id !== "all" && <Icon size={16} strokeWidth={2} aria-hidden="true" />}
                     {label}
                   </button>
                 ))}
               </div>
             </div>
 
-            <label className="relative mt-8 block max-w-md">
+            <label className="relative mt-6 block max-w-md">
               <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true" />
               <span className="sr-only">Search tools</span>
               <input
@@ -232,43 +265,31 @@ export default function ZayroDocX() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search tools"
-                className="h-12 w-full rounded-full border border-slate-300 bg-white pl-11 pr-4 outline-none transition-shadow focus:border-[#E63946] focus:ring-2 focus:ring-[#E63946]/20"
+                className="h-11 w-full rounded-full border border-slate-300 bg-white pl-11 pr-4 outline-none transition-shadow focus:border-[#E63946] focus:ring-2 focus:ring-[#E63946]/20"
               />
             </label>
             <p className="sr-only" aria-live="polite">Showing {visibleTools.length} tools</p>
 
-            <div className="mt-8 gap-5 md:columns-2 xl:columns-4">
+            <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {cards.map((card) => {
                 const theme = themes[card.theme];
                 const HeadIcon = theme.icon;
                 return (
-                  <div key={card.id} className="mb-5 break-inside-avoid rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,20,20,0.04)]">
-                    <h3 className={`flex items-center gap-2.5 text-[15px] font-extrabold uppercase tracking-[0.06em] ${theme.head}`}>
+                  <div key={card.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+                    <h3 className={`flex items-center gap-2.5 text-[14px] font-extrabold uppercase tracking-[0.06em] ${theme.head}`}>
                       <HeadIcon size={18} strokeWidth={2.2} aria-hidden="true" />
                       {card.title}
+                      <span className="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">{card.items.length}</span>
                     </h3>
-                    <ul className="mt-4 space-y-1">
+                    <ul className="mt-3 space-y-1">
                       {card.items.map((tool) => {
                         const Icon = toolIcons[tool.name] ?? FileText;
                         return (
                           <li key={tool.name}>
-                            <a
-                              href={tool.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title={tool.description}
-                              className="group flex items-center gap-3.5 rounded-2xl p-2 transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E63946]"
-                            >
-                              <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${theme.tile}`}>
-                                <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
-                              </span>
-                              <span className="min-w-0 flex-1">
-                                <span className="flex items-center gap-2">
-                                  <span className="truncate text-[1.02rem] font-bold leading-tight group-hover:text-[#C62F3B]">{tool.name}</span>
-                                  {tool.ai && <span className="shrink-0 rounded-md bg-violet-100 px-1.5 py-0.5 text-[10px] font-extrabold text-violet-700">AI</span>}
-                                </span>
-                                <span className="mt-0.5 block truncate text-sm text-slate-600">{tool.description}</span>
-                              </span>
+                            <a href={tool.url} target="_blank" rel="noopener noreferrer" className={`group flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-slate-50 ${focusRing}`} aria-label={`Open ${tool.name} on ZayroDocX`}>
+                              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${theme.tile}`}><Icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                              <span className="min-w-0 flex-1"><span className="flex items-center gap-2"><span className="text-[0.98rem] font-bold leading-tight group-hover:text-[#E63946]">{tool.name}</span>{tool.ai && <span className="shrink-0 rounded-md bg-violet-100 px-1.5 py-0.5 text-[10px] font-extrabold text-violet-700">AI</span>}</span><span className="mt-0.5 block text-[13px] leading-snug text-slate-600">{tool.description}</span></span>
+                              <ArrowUpRight size={16} className="mt-2 shrink-0 text-slate-400 group-hover:text-[#E63946]" aria-hidden="true" />
                             </a>
                           </li>
                         );
@@ -280,27 +301,15 @@ export default function ZayroDocX() {
             </div>
 
             {visibleTools.length === 0 && (
-              <p className="rounded-xl bg-slate-50 p-8 text-center text-slate-600">No tools match your search. Try another term or category.</p>
+              <p className="rounded-xl bg-white p-8 text-center text-slate-600">No tools match your search. Try another term or category.</p>
             )}
-
-            <div className="mt-6 text-center">
-              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 font-bold text-[#C62F3B] underline-offset-4 hover:underline ${focusRing}`}>
-                Open the full app <ArrowUpRight size={16} />
-              </a>
-            </div>
           </div>
         </section>
 
-        {/* SEE IT IN ACTION */}
-        <section id="demos" className="scroll-mt-24 border-t border-slate-200 bg-slate-50 py-10 lg:py-14">
+        {/* DEMOS */}
+        <section id="demos" className="scroll-mt-24 border-t border-slate-200 bg-white py-8 lg:py-12">
           <div className="container mx-auto px-4 lg:px-8">
-            <motion.div {...reveal}>
-              <Eyebrow>See it in action</Eyebrow>
-              <h2 className="mt-5 max-w-2xl font-sans font-extrabold leading-[1.1] tracking-[-0.02em]" style={{ fontSize: "clamp(1.9rem, 3.4vw, 2.75rem)" }}>
-                Built to feel like part of your workflow
-              </h2>
-              <p className="mt-3 text-slate-600">A closer look at three tools people reach for the most.</p>
-            </motion.div>
+            <SectionHead eyebrow="Product demos" title="See it working" lead="Short recordings of three of the most used tools." />
 
             <div className="mt-6 inline-flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1" role="group" aria-label="Choose a demonstration">
               {demos.map((item, index) => (
@@ -318,10 +327,10 @@ export default function ZayroDocX() {
               ))}
             </div>
 
-            <div className="mt-6 grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
+            <div className="mt-5 grid items-center gap-8 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
               <div className="lg:col-span-5">
                 <Eyebrow>{demo.label}</Eyebrow>
-                <h3 className="mt-4 font-sans text-[1.75rem] font-extrabold leading-tight tracking-[-0.01em] lg:text-[2rem]">{demo.title}</h3>
+                <h3 className="mt-4 font-sans text-[1.7rem] font-extrabold leading-tight tracking-[-0.01em]">{demo.title}</h3>
                 <p className="mt-4 leading-[1.7] text-slate-600">{demo.body}</p>
                 <ul className="mt-6 space-y-3">
                   {demo.points.map((point) => (
@@ -331,13 +340,10 @@ export default function ZayroDocX() {
                     </li>
                   ))}
                 </ul>
-                <a href="/zayrodocx/overview.mp4" target="_blank" rel="noopener noreferrer" className={`mt-8 inline-flex items-center gap-2 text-sm font-bold underline decoration-[#E63946] decoration-2 underline-offset-4 ${focusRing}`}>
-                  Watch the full overview video
-                </a>
               </div>
               <div className="lg:col-span-7">
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                  <video key={demo.video} controls playsInline preload="metadata" poster={demo.poster} aria-label={`${demo.tab} product demonstration`} className="aspect-video w-full bg-slate-100 object-contain">
+                  <video key={demo.video} autoPlay muted loop controls playsInline preload="metadata" poster={demo.poster} aria-label={`${demo.tab} product demonstration`} className="aspect-video w-full bg-slate-100 object-contain">
                     <source src={demo.video} type="video/mp4" />
                     Your browser does not support video.
                   </video>
@@ -347,71 +353,46 @@ export default function ZayroDocX() {
           </div>
         </section>
 
-        {/* HOW IT WORKS */}
-        <section className="bg-white py-10 lg:py-14">
+        {/* FILE-TO-RESULT STORY */}
+        <section className="border-t border-slate-200 bg-slate-50 py-14 lg:py-20">
           <div className="container mx-auto px-4 lg:px-8">
-            <motion.div {...reveal}>
-              <Eyebrow>How it works</Eyebrow>
-              <h2 className="mt-5 max-w-xl font-sans font-extrabold leading-[1.1] tracking-[-0.02em]" style={{ fontSize: "clamp(1.9rem, 3.4vw, 2.75rem)" }}>
-                Three steps. No learning curve.
-              </h2>
-            </motion.div>
-            <ol className="mt-7 grid gap-4 md:grid-cols-3">
-              {steps.map((step, i) => (
-                <motion.li
-                  key={step.n}
-                  {...reveal}
-                  transition={{ duration: 0.55, delay: i * 0.07, ease: EASE }}
-                  className="rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#E63946]/40"
-                >
-                  <p className="font-mono text-[12px] font-bold text-[#E63946]">{step.n} — {step.name}</p>
-                  <h3 className="mt-4 text-xl font-extrabold">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.body}</p>
-                </motion.li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* BUILT FOR EVERYDAY USE */}
-        <section className="bg-white pb-10 lg:pb-14">
-          <div className="container mx-auto px-4 lg:px-8">
-            <motion.div {...reveal} className="grid items-center gap-10 rounded-3xl bg-[#0F0F10] p-8 text-white sm:p-12 lg:grid-cols-2 lg:gap-16 lg:p-14">
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <div className="overflow-hidden rounded-2xl bg-white shadow-[0_18px_45px_rgba(20,20,20,0.10)]">
+                <img src={fileWorkflow} alt="A paper document moves through a digital conversion workflow to a finished file" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              </div>
               <div>
-                <Eyebrow light>Built for everyday use</Eyebrow>
-                <h2 className="mt-5 font-sans font-extrabold leading-[1.1] tracking-[-0.02em]" style={{ fontSize: "clamp(1.8rem, 3.2vw, 2.6rem)" }}>
-                  Works the way you already work
-                </h2>
-                <p className="mt-5 max-w-md leading-[1.7] text-slate-300">
-                  No installs, no plugins, no learning curve. Open your browser, drop in a file, and get your result. Basic tools work without an account.
-                </p>
-                <ul className="mt-7 space-y-3.5">
-                  {["No account required for basic tools", "Works in any modern browser, nothing to install", "Original formatting is preserved on conversion"].map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-sm text-slate-200">
-                      <CheckCircle2 size={18} className="shrink-0 text-[#ff7079]" aria-hidden="true" />
-                      {item}
+                <SectionHead eyebrow="How it works" title="From file to finished result" lead="A simple workflow across the whole product." />
+                <ol className="mt-8 border-t border-slate-200">
+                  {steps.map((step) => (
+                    <li key={step.n} className="grid grid-cols-[42px_1fr] gap-4 border-b border-slate-200 py-5">
+                      <span className="pt-1 text-sm font-bold text-[#E63946]">{step.n}</span>
+                      <div><h3 className="text-lg font-extrabold">{step.title}</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">{step.body}</p></div>
                     </li>
                   ))}
-                </ul>
+                </ol>
+                <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={`mt-7 inline-flex items-center gap-2 font-bold text-[#E63946] hover:underline ${focusRing}`}>Try the workflow <ArrowUpRight size={17} /></a>
               </div>
-
-              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 font-mono text-sm" aria-label="Example of processed files">
-                <ul>
-                  {workList.map((file) => (
-                    <li key={file} className="flex items-center justify-between border-b border-white/10 py-4 last:border-b-0">
-                      <span className="text-slate-300">{file}</span>
-                      <span className="flex items-center gap-2 text-[12px] text-slate-400">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> done
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+            </div>
+            <div className="mt-16 border-t border-slate-200 pt-8">
+              <h3 className="text-xl font-extrabold">Built for the work you already do</h3>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {audiences.map(({ icon: Icon, title, body }) => (
+                  <div key={title} className="border-t-2 border-[#E63946] pt-5">
+                    <Icon size={23} className="text-[#E63946]" aria-hidden="true" />
+                    <h4 className="mt-3 font-extrabold">{title}</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
+                  </div>
+                ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
+
       </main>
       <Footer />
     </div>
   );
 }
+
+
+

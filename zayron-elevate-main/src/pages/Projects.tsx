@@ -96,14 +96,14 @@ const Projects = () => {
 
         {/* ── HERO ── */}
         <section className="relative bg-white overflow-hidden pt-24">
-          <div className="grid lg:grid-cols-2 min-h-[560px] items-stretch">
+          <div className="grid lg:grid-cols-2 items-center">
 
             {/* LEFT — text */}
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 flex flex-col justify-center px-6 sm:px-10 lg:pl-12 xl:pl-16 lg:pr-6 py-14 lg:py-16"
+              className="relative z-10 flex flex-col justify-center px-6 sm:px-10 lg:pl-12 xl:pl-16 lg:pr-6 py-8 lg:py-10"
             >
               {/* Heading */}
               <h1 className="font-serif font-bold text-[#111111] leading-[1.08] tracking-[-0.025em] mb-5 max-w-[690px]"
@@ -119,7 +119,7 @@ const Projects = () => {
                 — designed to help businesses work smarter, faster, and grow stronger.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 mb-8">
+              <div className="flex flex-wrap items-center gap-3 mb-6">
                 <a href="#product-portfolio" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E63946] px-6 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(230,57,70,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#cf2936] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E63946]">
                   Explore products <ArrowRight size={16} aria-hidden="true" />
                 </a>
@@ -153,7 +153,7 @@ const Projects = () => {
               initial={reduceMotion ? false : { opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center px-6 sm:px-10 pb-12 lg:py-16 lg:pl-6 lg:pr-12 xl:pr-16"
+              className="flex items-center px-6 sm:px-10 pb-8 lg:py-10 lg:pl-6 lg:pr-12 xl:pr-16"
             >
               <div className="relative isolate aspect-video w-full overflow-hidden rounded-[28px] shadow-[0_30px_60px_-30px_rgba(17,17,17,0.35)]">
                 <img
