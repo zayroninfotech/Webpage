@@ -1,9 +1,10 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Rocket, Settings2, ShieldCheck, BarChart3, ArrowRight } from "lucide-react";
 
-import heroImg      from "@/assets/projects-hero-new.png";
+import heroImg      from "@/assets/projects-hero-v3.png";
 import imgDocX      from "@/assets/prod-zayrodocx.png";
 import imgConnect   from "@/assets/prod-zayroconnect.png";
 import imgDeck      from "@/assets/prod-zayrodeck.png";
@@ -24,9 +25,9 @@ const products = [
     id: "01", image: imgDocX, status: "Live",
     category: "AI TOOLS PLATFORM",
     title: "ZayroDocX",
-    url: "https://zayrodocx.com/",
-    description: "Our flagship AI-integrated tools platform featuring 50+ powerful tools. ZayroDocX consolidates advanced AI capabilities for document processing, automation, and intelligent workflows in one platform.",
-    tags: ["AI Integration", "50+ Tools", "Web Platform", "Enterprise"],
+    url: "/projects/zayrodocx",
+    description: "A browser based workspace with 39 PDF, image and AI tools. Merge, convert, edit and protect documents, extract text with OCR, and use AI to understand your files.",
+    tags: ["PDF Tools", "39 Tools", "OCR & AI", "Images"],
     tagline: "Transform Documents\nInto Opportunities",
   },
   {
@@ -85,6 +86,8 @@ const products = [
 ];
 
 const Projects = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="min-h-screen bg-white text-[#111111]">
       <Navbar />
@@ -93,46 +96,49 @@ const Projects = () => {
 
         {/* ── HERO ── */}
         <section className="relative bg-white overflow-hidden pt-24">
-          <div className="grid lg:grid-cols-2 min-h-[520px] items-stretch">
+          <div className="grid lg:grid-cols-2 min-h-[560px] items-stretch">
 
             {/* LEFT — text */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={reduceMotion ? false : { opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col justify-center px-6 lg:px-16 py-14 lg:py-20"
+              className="relative z-10 flex flex-col justify-center px-6 sm:px-10 lg:pl-12 xl:pl-16 lg:pr-6 py-14 lg:py-16"
             >
-              {/* Badge */}
-              <div className="flex items-center gap-2 mb-5">
-                <span className="w-6 h-px bg-[#E63946]" />
-                <span className="text-[#E63946] text-[10px] font-bold tracking-[0.25em] uppercase">Our Products</span>
-              </div>
-
               {/* Heading */}
-              <h1 className="font-serif font-bold text-[#111111] leading-[1.08] mb-5"
-                style={{ fontSize: "clamp(2.2rem, 4vw, 3.4rem)" }}>
+              <h1 className="font-serif font-bold text-[#111111] leading-[1.08] tracking-[-0.025em] mb-5 max-w-[690px]"
+                style={{ fontSize: "clamp(2.45rem, 3.2vw, 3.75rem)" }}>
                 Innovative Products<br />
                 for a <span className="text-[#E63946]">Smarter Tomorrow</span>
               </h1>
 
               {/* Description */}
-              <p className="text-slate-500 text-[0.95rem] leading-relaxed mb-8 max-w-[480px]">
-                Internally built enterprise applications — from ZayroDocX with 50+ AI tools
+              <p className="text-slate-600 text-[0.95rem] lg:text-base leading-relaxed mb-7 max-w-[560px]">
+                Internally built enterprise applications — from ZayroDocX with 39 document, image and AI tools
                 to ZayroConnect HRMS, ZayroDeck, ZayroInvoice, ZayroPlay, ZayroLogX, and ZayroAcademy
                 — designed to help businesses work smarter, faster, and grow stronger.
               </p>
 
+              <div className="flex flex-wrap items-center gap-3 mb-8">
+                <a href="#product-portfolio" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E63946] px-6 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(230,57,70,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#cf2936] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E63946]">
+                  Explore products <ArrowRight size={16} aria-hidden="true" />
+                </a>
+                <Link to="/contact" className="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-bold text-[#111111] transition-colors duration-200 hover:border-[#E63946] hover:text-[#E63946] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E63946]">
+                  Talk to our team
+                </Link>
+              </div>
+
               {/* Stats row */}
-              <div className="flex flex-wrap gap-6">
+              <div className="grid grid-cols-2 xl:grid-cols-4 gap-x-4 gap-y-5 max-w-[600px] border-t border-slate-200 pt-6">
                 {heroStats.map(({ icon: Icon, label, sub }, i) => (
                   <motion.div
                     key={label}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 + i * 0.08, duration: 0.4 }}
-                    className="flex items-center gap-2.5"
+                    className="flex items-center gap-2 min-w-0"
                   >
-                    <Icon className="w-5 h-5 text-[#E63946]" strokeWidth={1.8} />
+                    <Icon className="w-5 h-5 shrink-0 text-[#E63946]" strokeWidth={1.8} />
                     <span className="text-[#111111] font-bold text-sm leading-tight">
                       {label}<br />
                       <span className="text-slate-500 font-normal text-xs">{sub}</span>
@@ -142,26 +148,26 @@ const Projects = () => {
               </div>
             </motion.div>
 
-            {/* RIGHT — hero image full-bleed */}
+            {/* Product imagery: each scene fills a 16:9 frame, no letterbox bands */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={reduceMotion ? false : { opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative overflow-hidden min-h-[360px]"
+              className="flex items-center px-6 sm:px-10 pb-12 lg:py-16 lg:pl-6 lg:pr-12 xl:pr-16"
             >
-              <img
-                src={heroImg}
-                alt="Zayron Infotech Products"
-                className="absolute inset-0 w-full h-full object-cover object-center"
-              />
-              {/* fade left edge into white */}
-              <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent pointer-events-none" />
+              <div className="relative isolate aspect-video w-full overflow-hidden rounded-[28px] shadow-[0_30px_60px_-30px_rgba(17,17,17,0.35)]">
+                <img
+                  src={heroImg}
+                  alt="Full desktop workspace with enterprise dashboard, secure files and team visuals"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+              </div>
             </motion.div>
           </div>
         </section>
 
         {/* ── PRODUCT PORTFOLIO ── */}
-        <section className="py-16 lg:py-20 bg-white">
+        <section id="product-portfolio" className="py-16 lg:py-20 bg-white scroll-mt-24">
           <div className="container mx-auto px-4 lg:px-8">
 
             {/* Section header */}
@@ -218,14 +224,20 @@ const Projects = () => {
                       }`} />
                       {product.status}
                     </span>
-                    <img
-                      src={product.image}
-                      alt={product.title}
-                      loading="lazy"
-                      className={`w-full h-full object-center group-hover:scale-[1.04] transition-transform duration-700 ${
-                        "fit" in product && product.fit === "contain" ? "object-contain" : "object-cover"
-                      }`}
-                    />
+                    {product.title === "ZayroDocX" ? (
+                      <Link to="/projects/zayrodocx" aria-label="Explore ZayroDocX" className="block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#E63946]">
+                        <img src={product.image} alt={product.title} loading="lazy" className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-700" />
+                      </Link>
+                    ) : (
+                      <img
+                        src={product.image}
+                        alt={product.title}
+                        loading="lazy"
+                        className={`w-full h-full object-center group-hover:scale-[1.04] transition-transform duration-700 ${
+                          "fit" in product && product.fit === "contain" ? "object-contain" : "object-cover"
+                        }`}
+                      />
+                    )}
                   </div>
 
                   {/* Content */}
@@ -234,7 +246,7 @@ const Projects = () => {
                       {product.category}
                     </p>
                     <h3 className="font-serif text-[#111111] text-xl font-bold mb-2 group-hover:text-[#E63946] transition-colors duration-300">
-                      {product.title}
+                      {product.title === "ZayroDocX" ? <Link to="/projects/zayrodocx" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E63946]">{product.title}</Link> : product.title}
                     </h3>
                     <p className="text-slate-500 text-sm leading-relaxed mb-4 flex-1">
                       {product.description}
@@ -251,7 +263,11 @@ const Projects = () => {
 
                     {/* Footer row: Learn More + tagline */}
                     <div className="flex items-end justify-between pt-3 border-t border-slate-100">
-                      {product.url ? (
+                      {product.url && product.title === "ZayroDocX" ? (
+                        <Link to={product.url} className="flex items-center gap-1.5 text-[#E63946] font-bold text-sm hover:gap-3 transition-all duration-200">
+                          Explore ZayroDocX <ArrowRight size={14} />
+                        </Link>
+                      ) : product.url ? (
                         <a
                           href={product.url}
                           target="_blank"
@@ -284,3 +300,6 @@ const Projects = () => {
 };
 
 export default Projects;
+
+
+

@@ -11,6 +11,7 @@ import Academic from "./pages/Academic";
 import WhyChooseUs from "./pages/WhyChooseUs";
 import Contact from "./pages/Contact";
 import Projects from "./pages/Projects";
+import ZayroDocX from "./pages/ZayroDocX";
 import NotFound from "./pages/NotFound";
 import { LoadingScreen } from "./components/LoadingScreen";
 
@@ -35,6 +36,7 @@ const App = () => {
               <Route path="/why-choose-us" element={<WhyChooseUs />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/zayrodocx" element={<ZayroDocX />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>
