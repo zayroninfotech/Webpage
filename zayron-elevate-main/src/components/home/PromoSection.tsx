@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Cpu, ShieldCheck, Layers, Lock, Server, MessageSquare } from "lucide-react";
-import promoBg from "@/assets/promo-bg-new.png";
-import promoImg from "@/assets/hero-20.avif";
+import promoBg from "@/assets/promo-office-bg-v2.webp";
+import promoImg from "@/assets/promo-team-v2.webp";
 
 const features = [
   { icon: Cpu,           title: "Product-Focused Development",   desc: "Building innovative products and tailored digital solutions." },
@@ -24,8 +24,8 @@ export const PromoSection = () => {
     <section className="relative py-24 lg:py-28 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${promoBg})` }} />
-      <div className="absolute inset-0 bg-[#0a0a0a]/72" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/90 via-[#0a0a0a]/75 to-[#0a0a0a]/55" />
+      <div className="absolute inset-0 bg-[#0a0a0a]/45" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/75 via-[#0a0a0a]/55 to-[#0a0a0a]/50" />
 
       {/* Red accent lines */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-red-500/40 to-transparent" />
@@ -138,8 +138,8 @@ export const PromoSection = () => {
                 ))}
               </div>
 
-              <img src={promoImg} alt="Team at work" className="w-full h-44 object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/60" />
+              <img src={promoImg} alt="Software team collaborating at data and development screens" className="w-full h-56 object-cover object-center" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/55" />
 
               {/* Bottom caption */}
               <div className="absolute bottom-4 left-4 right-16 z-10">

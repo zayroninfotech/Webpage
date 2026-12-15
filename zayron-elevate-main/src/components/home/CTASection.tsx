@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Cpu, ShieldCheck, Globe, BarChart3, Lock } from "lucide-react";
-import ctaBg from "@/assets/cta-bg.png";
+import ctaBg from "@/assets/cta-team-v2.webp";
 
 const badges = [
   { icon: Cpu,         label: "AI & Innovation" },
@@ -17,7 +17,7 @@ export const CTASection = () => {
     <section className="relative bg-white overflow-hidden">
 
       <div className="container mx-auto px-6 lg:px-12">
-        <div className="grid lg:grid-cols-[1fr_auto] gap-0 items-stretch min-h-[480px]">
+        <div className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] gap-8 lg:gap-12 items-center">
 
           {/* ── Left Content ── */}
           <motion.div
@@ -25,7 +25,7 @@ export const CTASection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="py-16 lg:py-20 pr-10 flex flex-col justify-center"
+            className="py-14 lg:py-20 flex flex-col justify-center"
           >
             {/* Heading */}
             <h2 className="font-bold text-[#111111] leading-[1.1] mb-5"
@@ -96,20 +96,14 @@ export const CTASection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="relative w-[520px] hidden lg:block"
+            className="relative hidden lg:block h-[540px] xl:h-[590px] rounded-2xl overflow-hidden shadow-[0_24px_60px_-30px_rgba(14,33,58,0.35)]"
           >
             {/* Photo */}
             <img
               src={ctaBg}
-              alt="Team working"
-              className="w-full h-full object-cover"
+              alt="Zayron technology team collaborating around an analytics display"
+              className="w-full h-full object-cover object-[52%_45%]"
             />
-            {/* Dark gradient on left edge to blend with white content */}
-            <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent" />
-            {/* Top gradient */}
-            <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white to-transparent" />
-            {/* Bottom gradient */}
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent" />
 
           </motion.div>
 
