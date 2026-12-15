@@ -39,6 +39,26 @@ const META: Record<string, { title: string; description: string }> = {
     description:
       "ZayroDocX is a document management product from Zayron Infotech designed to organise, process and secure business documents.",
   },
+  "/projects/zayroconnect": {
+    title: "ZayroConnect | Human Resource Management System by Zayron Infotech",
+    description:
+      "ZayroConnect brings employee records, attendance, leave, payroll, performance and HR analytics together in one digital workspace.",
+  },
+  "/projects/zayrodeck": {
+    title: "ZayroDeck | Secure File Sharing & Collaboration by Zayron Infotech",
+    description:
+      "ZayroDeck brings secure file sharing, controlled access, document distribution and team collaboration into one centralized workspace.",
+  },
+  "/projects/zayroinvoice": {
+    title: "ZayroInvoice | Smart Invoicing & Billing by Zayron Infotech",
+    description:
+      "ZayroInvoice helps businesses create professional invoices, manage customers, track payments and organize billing in one digital workspace.",
+  },
+  "/projects/zayroplay": {
+    title: "ZayroPlay | Interactive Gaming Platform by Zayron Infotech",
+    description:
+      "Explore ZayroPlay, an interactive gaming platform showcasing engaging digital experiences and modern application engineering by Zayron Infotech.",
+  },
   "/contact": {
     title: "Contact Us | Zayron Infotech Pvt. Ltd., Kakinada",
     description:
@@ -87,3 +107,6 @@ export function SeoManager() {
 
   return null;
 }
+
+
+

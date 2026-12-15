@@ -11,6 +11,10 @@ import WhyChooseUs from "./pages/WhyChooseUs";
 import Contact from "./pages/Contact";
 import Projects from "./pages/Projects";
 import ZayroDocX from "./pages/ZayroDocX";
+import ZayroConnect from "./pages/ZayroConnect";
+import ZayroDeck from "./pages/ZayroDeck";
+import ZayroInvoice from "./pages/ZayroInvoice";
+import ZayroPlay from "./pages/ZayroPlay";
 import NotFound from "./pages/NotFound";
 import { SeoManager } from "./components/SeoManager";
 import "./loader.css";
@@ -57,6 +61,10 @@ const App = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/projects/zayrodocx" element={<ZayroDocX />} />
+              <Route path="/projects/zayroconnect" element={<ZayroConnect />} />
+              <Route path="/projects/zayrodeck" element={<ZayroDeck />} />
+              <Route path="/projects/zayroinvoice" element={<ZayroInvoice />} />
+              <Route path="/projects/zayroplay" element={<ZayroPlay />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
         </BrowserRouter>
@@ -67,3 +75,6 @@ const App = () => {
 
 export default App;
 import { useEffect, useState } from "react";
+
+
+

@@ -6,10 +6,10 @@ import { Footer } from "@/components/layout/Footer";
 import heroImg from "@/assets/projects-hero-dark-wide.webp";
 import heroImgMobile from "@/assets/projects-hero-dark-mobile.webp";
 import imgDocX from "@/assets/prod-zayrodocx.png";
-import imgConnect from "@/assets/prod-zayroconnect.png";
-import imgDeck from "@/assets/prod-zayrodeck.png";
-import imgInvoice from "@/assets/prod-zayro-invoice.png";
-import imgPlay from "@/assets/prod-zayroplay.png";
+import imgConnect from "@/assets/zayroconnect-card.webp";
+import imgDeck from "@/assets/zayrodeck-card.webp";
+import imgInvoice from "@/assets/zayroinvoice-card.webp";
+import imgPlay from "@/assets/zayroplay-card.webp";
 import imgLogX from "@/assets/prod-zayrologx.png";
 import imgAcademy from "@/assets/prod-zayroacademy.png";
 import imgQVault from "@/assets/product-qvault-concept.webp";
@@ -40,23 +40,23 @@ const currentProducts: Product[] = [
   },
   {
     name: "ZayroConnect", category: "Human resources", status: "Live",
-    description: "An HR management platform covering employee records, payroll, attendance, compliance and the wider employee lifecycle.",
-    image: imgConnect, features: ["HRMS", "Payroll", "Attendance"], href: "https://zayroconnect.tech/",
+    description: "A centralized HRMS for employee records, attendance, leave, payroll, performance and workforce analytics.",
+    image: imgConnect, features: ["HRMS", "Payroll", "Attendance"], href: "/projects/zayroconnect",
   },
   {
     name: "ZayroDeck", category: "Secure collaboration", status: "Live",
-    description: "Controlled file sharing for teams, with secure access, document distribution and collaborative workflows.",
-    image: imgDeck, features: ["File sharing", "Access control", "Teams"], href: "https://zayrodesk.tech/",
+    description: "Secure file sharing, controlled access and document collaboration in one centralized workspace.",
+    image: imgDeck, features: ["File sharing", "Access control", "Teams"], href: "/projects/zayrodeck",
   },
   {
     name: "ZayroInvoice", category: "Business operations", status: "Live",
-    description: "Create professional invoices, track payments and simplify billing and reporting for growing businesses.",
-    image: imgInvoice, features: ["Invoicing", "Payments", "Reporting"], href: "https://zayroinvoice.com/",
+    description: "Create professional invoices, manage customers, track payments and organize billing in one workspace.",
+    image: imgInvoice, features: ["Invoicing", "Payments", "Reporting"], href: "/projects/zayroinvoice",
   },
   {
     name: "ZayroPlay", category: "Interactive products", status: "Live",
-    description: "An in-house interactive application that demonstrates Zayron’s product engineering and software delivery capabilities.",
-    image: imgPlay, features: ["Interactive", "In-house", "Product engineering"], href: "https://zayroplay.com/games/",
+    description: "An interactive gaming platform for exploring games and engaging digital experiences, built by Zayron Infotech.",
+    image: imgPlay, features: ["Interactive", "In-house", "Product engineering"], href: "/projects/zayroplay",
   },
   {
     name: "ZayroLogX", category: "Regulated operations", status: "In progress",
@@ -222,4 +222,7 @@ const Projects = () => {
 };
 
 export default Projects;
+
+
+
 
