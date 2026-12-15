@@ -1,0 +1,26 @@
+/* Distinct category cards for the ZayroDocX tool catalogue. */
+.zdx-tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border:0;counter-reset:tool-category}
+.zdx-tool-card{position:relative;min-height:250px;padding:27px 24px 20px;border:1px solid #e7ddd8;border-radius:14px;background:#fff;box-shadow:0 8px 22px -21px #4a2529;counter-increment:tool-category;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.zdx-tool-card:before{content:counter(tool-category,decimal-leading-zero);position:absolute;right:22px;top:22px;color:#baaaa5;font-family:Georgia,'Times New Roman',serif;font-size:12px;font-weight:700;letter-spacing:.08em}
+.zdx-tool-card:after{content:'';position:absolute;left:24px;right:24px;top:84px;height:1px;background:#e9e0dd}
+.zdx-tool-card:hover{transform:translateY(-4px);border-color:#e5b7b9;box-shadow:0 23px 36px -28px #7a2b36;background:#fff}
+.zdx-tool-card h3{min-height:48px;display:flex;align-items:center;gap:12px;margin:0 0 23px;padding-right:20px;color:#292529;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;line-height:1.08;letter-spacing:-.035em}
+.zdx-tool-card h3 svg,.zdx-red h3 svg,.zdx-green h3 svg,.zdx-purple h3 svg,.zdx-blue h3 svg,.zdx-orange h3 svg,.zdx-sky h3 svg,.zdx-violet h3 svg,.zdx-pink h3 svg{width:42px;height:42px;flex:none;padding:10px;border-radius:10px;background:#f9e8e8;color:#dc3442}
+.zdx-tool-card h3 span{position:absolute;right:22px;bottom:18px;margin:0;padding:0;color:#a49490;background:transparent;font-family:Arial,sans-serif;font-size:11px;font-weight:700}
+.zdx-tool-card h3 span:after{content:' TOOLS';font-size:9px;letter-spacing:.08em}
+.zdx-tool-card ul{gap:0;padding-bottom:24px}
+.zdx-tool-card li a{min-height:35px;display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f0eae7;color:#514b4d;font-size:12px;font-weight:650;transition:padding .18s ease,color .18s ease}
+.zdx-tool-card li:last-child a{border-bottom:0}
+.zdx-tool-card li a:hover{padding-left:5px;color:#d82e3d}
+.zdx-tool-card li a svg{width:15px;height:15px;color:#bbaca8;transition:transform .18s ease,color .18s ease}
+.zdx-tool-card li a:hover svg{transform:translate(2px,-2px);color:#d82e3d}
+.zdx-tool-card:nth-child(4n+2){background:#fcfaf8}
+.zdx-tool-card:nth-child(4n+3){background:#fffaf8}
+.zdx-tool-card:nth-child(4n+4){background:#fbfaf9}
+@media(max-width:1000px){.zdx-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.zdx-tool-grid{gap:10px}.zdx-tool-card{min-height:232px;padding:17px 14px 14px;border-radius:10px}.zdx-tool-card:before{top:15px;right:13px;font-size:10px}.zdx-tool-card:after{top:73px;left:14px;right:14px}.zdx-tool-card h3{min-height:44px;margin-bottom:18px;padding-right:10px;gap:7px;font-size:15px}.zdx-tool-card h3 svg,.zdx-red h3 svg,.zdx-green h3 svg,.zdx-purple h3 svg,.zdx-blue h3 svg,.zdx-orange h3 svg,.zdx-sky h3 svg,.zdx-violet h3 svg,.zdx-pink h3 svg{width:34px;height:34px;padding:8px}.zdx-tool-card h3 span{right:13px;bottom:12px}.zdx-tool-card li a{font-size:11px;line-height:1.3}}
+@media(max-width:420px){.zdx-tool-grid{grid-template-columns:1fr}.zdx-tool-card{min-height:0}.zdx-tool-card h3{font-size:18px}.zdx-tool-card li a{font-size:13px}}
+
+.zdx-tool-card li a .zdx-tool-row-icon{flex:none;width:17px;height:17px;color:#d94855;stroke-width:1.8}.zdx-tool-card li a .zdx-tool-row-name{flex:1;min-width:0}.zdx-tool-card li a .zdx-tool-row-arrow{flex:none;width:14px;height:14px;color:#baaaa7}.zdx-tool-card li a:hover .zdx-tool-row-icon,.zdx-tool-card li a:hover .zdx-tool-row-arrow{color:#cf2d3c}@media(max-width:640px){.zdx-tool-card li a .zdx-tool-row-icon{width:15px;height:15px}}
+
+.zdx-tool-card{--tool-color:#dc3442;--tool-bg:#f9e8e8}.zdx-green{--tool-color:#179465;--tool-bg:#e6f6ee}.zdx-purple{--tool-color:#8755c9;--tool-bg:#f1eafb}.zdx-blue{--tool-color:#3477c7;--tool-bg:#eaf2fd}.zdx-orange{--tool-color:#d57527;--tool-bg:#fff0e3}.zdx-sky{--tool-color:#2587ab;--tool-bg:#e7f5fa}.zdx-violet{--tool-color:#8156bd;--tool-bg:#f0eafb}.zdx-pink{--tool-color:#ce5b82;--tool-bg:#fdebf2}.zdx-tool-card h3 svg,.zdx-red h3 svg,.zdx-green h3 svg,.zdx-purple h3 svg,.zdx-blue h3 svg,.zdx-orange h3 svg,.zdx-sky h3 svg,.zdx-violet h3 svg,.zdx-pink h3 svg{background:var(--tool-bg);color:var(--tool-color)}.zdx-tool-card li a .zdx-tool-row-icon{color:var(--tool-color)}.zdx-tool-card li a:hover,.zdx-tool-card li a:hover .zdx-tool-row-icon,.zdx-tool-card li a:hover .zdx-tool-row-arrow{color:var(--tool-color)}.zdx-tool-card:hover{border-color:color-mix(in srgb,var(--tool-color) 32%,#e7ddd8)}

@@ -1,199 +1,112 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import heroWorld from "@/assets/hero-world.png";
-
-const slides = [
-  {
-    title: ["Building Technology.", "Delivering Business Solutions."],
-    titleRedIndex: 1,
-    tags: "Products • AI • Innovation • Technology",
-    description:
-      "Zayron Infotech is a product-driven technology company building intelligent digital products, AI-powered platforms, enterprise applications, and scalable technology solutions while delivering customized services aligned with the evolving needs of modern businesses.",
-  },
-  {
-    title: ["Quality Built Into Every Stage."],
-    titleRedIndex: -1,
-    tags: "Development • Testing • Security • Validation",
-    description:
-      "From requirements and architecture to development, testing, security assessment, validation, and deployment, we follow a structured, quality-driven approach to build reliable, secure, scalable, and business-ready applications.",
-  },
-  {
-    title: ["Our Products. Our Technology. Our Expertise."],
-    titleRedIndex: -1,
-    tags: "Products • AI • Automation • Engineering",
-    description:
-      "We build and continuously enhance our own technology products, AI-enabled platforms, automation tools, and internal applications. This hands-on product engineering expertise strengthens the technology solutions and services we deliver to our clients.",
-  },
-  {
-    title: ["Turning Requirements Into", "Digital Solutions."],
-    titleRedIndex: 1,
-    tags: "Consulting • Development • Quality • Transformation",
-    description:
-      "We understand each client's business requirements and transform them into tailored technology solutions through application development, testing, cybersecurity, CSV, audits, SAP, HRMS, and digital transformation services.",
-  },
-];
-
+import { useEffect, useState } from "react";
+import heroOne from "@/assets/hero-generated-1.webp";
+import heroTwo from "@/assets/hero-generated-2.webp";
+import heroThree from "@/assets/hero-generated-3.webp";
+import heroFour from "@/assets/hero-generated-4.webp";
+import "./hero-carousel.css";
 
 const INTERVAL = 7000;
 
+const slides = [
+  {
+    image: heroOne,
+    eyebrow: "Products  /  AI  /  Innovation",
+    title: "Building Technology.",
+    accent: "Delivering Business Solutions.",
+    description:
+      "Zayron Infotech builds intelligent digital products, AI-powered platforms and enterprise applications tailored to the way modern businesses work.",
+  },
+  {
+    image: heroTwo,
+    eyebrow: "Development  /  Testing  /  Security",
+    title: "Quality at every stage.",
+    accent: "Confidence at every launch.",
+    description:
+      "From architecture and development to testing, security and validation, we deliver reliable applications built for real business demands.",
+  },
+  {
+    image: heroThree,
+    eyebrow: "Products  /  Automation  /  Engineering",
+    title: "Our products.",
+    accent: "Our technology. Your advantage.",
+    description:
+      "We create and improve our own products, AI-enabled platforms and automation tools, bringing hands-on engineering experience to every client solution.",
+  },
+  {
+    image: heroFour,
+    eyebrow: "Consulting  /  Digital Transformation",
+    title: "From requirements",
+    accent: "to working solutions.",
+    description:
+      "We turn business needs into tailored technology through application development, cybersecurity, quality assurance and digital transformation services.",
+  },
+];
+
 export const HeroCarousel = () => {
   const [current, setCurrent] = useState(0);
-  const [progress, setProgress] = useState(0);
+
+  const goToSlide = (index: number) => {
+    setCurrent((index + slides.length) % slides.length);
+  };
 
   useEffect(() => {
-    setProgress(0);
-    const start = Date.now();
-    const tick = setInterval(() => {
-      const elapsed = Date.now() - start;
-      setProgress(Math.min((elapsed / INTERVAL) * 100, 100));
-    }, 50);
-    const next = setTimeout(() => {
-      setCurrent((p) => (p + 1) % slides.length);
+    const next = window.setTimeout(() => {
+      setCurrent((index) => (index + 1) % slides.length);
     }, INTERVAL);
-    return () => {
-      clearInterval(tick);
-      clearTimeout(next);
-    };
+    return () => window.clearTimeout(next);
   }, [current]);
 
-  const slide = slides[current];
-
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-[#0a0a0a]">
-
-      {/* ── Background image (locked, never moves) ── */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${heroWorld})`,
-          willChange: "auto",
-          transform: "translateZ(0)",
-        }}
-      />
-      {/* Base dark overlay */}
-      <div className="absolute inset-0 bg-black/55" />
-      {/* Strong left column dark — makes text crisp and readable */}
-      <div className="absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-black/[0.92] via-black/[0.75] to-transparent" />
-      {/* Extra darkness on far-left edge */}
-      <div className="absolute inset-y-0 left-0 w-[30%] bg-black/40" />
-      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/50 to-transparent" />
-
-{/* ── Main content ── */}
-      <div className="relative z-10 h-full flex items-center" style={{ paddingTop: "88px" }}>
-        <div className="container mx-auto px-6 lg:px-14">
-          <div className="max-w-[580px]">
-
-            {/* Tags row */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`tags-${current}`}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.35 }}
-                className="flex items-center gap-3 mb-4"
-              >
-                <div className="w-5 h-[2px] bg-red-500 shrink-0" />
-                <span className="text-white/55 text-[10px] tracking-[0.24em] uppercase font-semibold">
-                  {slide.tags}
-                </span>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Title */}
-            <AnimatePresence mode="wait">
-              <motion.h1
-                key={`title-${current}`}
-                initial={{ opacity: 0, y: 20, filter: "blur(5px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -12, filter: "blur(3px)" }}
-                transition={{ duration: 0.55, ease: "easeOut" }}
-                className="font-extrabold leading-[1.08] mb-4"
-                style={{
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontSize: "clamp(1.7rem, 3.2vw, 2.9rem)",
-                  textShadow: "0 2px 24px rgba(0,0,0,0.7)",
-                }}
-              >
-                {slide.title.map((line, i) => (
-                  <span
-                    key={i}
-                    className="block"
-                    style={{ color: i === slide.titleRedIndex ? "#E63946" : "#ffffff" }}
-                  >
-                    {line}
-                  </span>
-                ))}
-              </motion.h1>
-            </AnimatePresence>
-
-            {/* Red rule */}
-            <motion.div
-              className="h-[3px] bg-red-500 rounded-full mb-4"
-              initial={{ width: 0 }}
-              animate={{ width: 40 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-            />
-
-            {/* Description */}
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={`desc-${current}`}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-                className="leading-relaxed mb-6 max-w-[480px]"
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "clamp(0.82rem, 1.1vw, 0.93rem)",
-                  color: "rgba(255,255,255,0.68)",
-                  textShadow: "0 1px 8px rgba(0,0,0,0.6)",
-                }}
-              >
-                {slide.description}
-              </motion.p>
-            </AnimatePresence>
-
-
-
-          </div>
-        </div>
-      </div>
-
-      {/* ── Slide progress dots ── */}
-      <div className="absolute bottom-10 left-6 lg:left-16 z-20 flex items-center gap-3">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            className="relative h-[3px] rounded-full overflow-hidden transition-all duration-300"
-            style={{ width: i === current ? 48 : 20, background: "rgba(255,255,255,0.18)" }}
+    <section className="hero-carousel" aria-label="Zayron Infotech highlights" aria-roledescription="carousel">
+      <div className="hero-carousel__backgrounds" aria-hidden="true">
+        {slides.map((slide, index) => (
+          <div
+            className={`hero-carousel__background ${index === current ? "is-active" : ""}`}
+            key={slide.image}
           >
-            {i === current && (
-              <motion.div
-                className="absolute inset-y-0 left-0 rounded-full bg-red-500"
-                style={{ width: `${progress}%` }}
-              />
-            )}
-          </button>
+            <img src={slide.image} alt="" fetchPriority={index === 0 ? "high" : "auto"} />
+          </div>
+        ))}
+      </div>
+      <div className="hero-carousel__shade" aria-hidden="true" />
+
+      <div className="hero-carousel__content">
+        {slides.map((slide, index) => (
+          <div
+            className={`hero-carousel__slide ${index === current ? "is-active" : ""}`}
+            key={slide.title}
+            aria-hidden={index !== current}
+          >
+            <div className="hero-carousel__eyebrow"><span />{slide.eyebrow}</div>
+            <h1 className="hero-carousel__title">
+              <span>{slide.title}</span>
+              <span className="hero-carousel__accent">{slide.accent}</span>
+            </h1>
+            <p className="hero-carousel__description">{slide.description}</p>
+          </div>
         ))}
       </div>
 
-      {/* ── Bottom tagline ── */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.9 }}
-        className="absolute bottom-9 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3"
-      >
-        <div className="w-5 h-px bg-red-500/50" />
-        <span className="text-white/22 text-[9px] tracking-[0.3em] uppercase font-medium whitespace-nowrap">
-          Ideas Today &nbsp;|&nbsp; A Smarter Tomorrow
-        </span>
-        <div className="w-5 h-px bg-red-500/50" />
-      </motion.div>
+      <div className="hero-carousel__footer">
+        <div className="hero-carousel__pagination" aria-label="Choose a highlight">
+          {slides.map((slide, index) => (
+            <button
+              type="button"
+              key={slide.title}
+              onClick={() => goToSlide(index)}
+              className={`hero-carousel__page ${index === current ? "is-active" : ""}`}
+              aria-label={`Show slide ${index + 1}: ${slide.title}`}
+              aria-current={index === current ? "true" : undefined}
+            >
+              <span className="hero-carousel__page-track">
+                {index === current && <span className="hero-carousel__page-progress" style={{ animationDuration: `${INTERVAL}ms` }} />}
+              </span>
+            </button>
+          ))}
+          <span className="hero-carousel__count">{String(current + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
+        </div>
 
+      </div>
     </section>
   );
 };

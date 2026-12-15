@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -13,22 +12,41 @@ import Contact from "./pages/Contact";
 import Projects from "./pages/Projects";
 import ZayroDocX from "./pages/ZayroDocX";
 import NotFound from "./pages/NotFound";
-import { LoadingScreen } from "./components/LoadingScreen";
 import { SeoManager } from "./components/SeoManager";
+import "./loader.css";
 
 const queryClient = new QueryClient();
 
 const App = () => {
-  const [loading, setLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const finishLoading = () => setIsLoading(false);
+    const fallback = window.setTimeout(finishLoading, 2000);
+
+    if (document.readyState === "complete") {
+      window.setTimeout(finishLoading, 350);
+    } else {
+      window.addEventListener("load", finishLoading, { once: true });
+    }
+
+    return () => {
+      window.clearTimeout(fallback);
+      window.removeEventListener("load", finishLoading);
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        {loading && <LoadingScreen onDone={() => setLoading(false)} />}
-        {!loading && (
-          <BrowserRouter>
+        {isLoading && (
+          <div className="site-loader" role="status" aria-label="Loading website">
+            <span className="site-loader__bar" aria-hidden="true" />
+          </div>
+        )}
+        <BrowserRouter>
             <SeoManager />
             <Routes>
               <Route path="/" element={<Index />} />
@@ -41,11 +59,11 @@ const App = () => {
               <Route path="/projects/zayrodocx" element={<ZayroDocX />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </BrowserRouter>
-        )}
+        </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
   );
 };
 
 export default App;
+import { useEffect, useState } from "react";
