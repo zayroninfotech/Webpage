@@ -59,6 +59,11 @@ const META: Record<string, { title: string; description: string }> = {
     description:
       "Explore ZayroPlay, an interactive gaming platform showcasing engaging digital experiences and modern application engineering by Zayron Infotech.",
   },
+  "/projects/zayroacademy": {
+    title: "ZayroAcademy | Learning, Skill Development & Evaluation by Zayron Infotech",
+    description:
+      "Explore ZayroAcademy for structured learning, practical exercises, student evaluation, skill development and career guidance.",
+  },
   "/contact": {
     title: "Contact Us | Zayron Infotech Pvt. Ltd., Kakinada",
     description:

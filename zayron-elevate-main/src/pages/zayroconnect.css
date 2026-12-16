@@ -2,3 +2,54 @@
 @media(max-width:1050px){.zc-shell{width:min(100% - 48px,1440px)}.zc-hero-grid{grid-template-columns:1fr;gap:32px}.zc-hero-copy{max-width:800px}.zc-hero-visual{max-width:850px}.zc-module-grid{grid-template-columns:repeat(2,1fr)}.zc-steps{grid-template-columns:repeat(3,1fr)}.zc-cta-grid{align-items:start;flex-direction:column}.zc-cta .zc-actions{margin-top:0}}
 @media(max-width:700px){.zc-shell{width:min(100% - 34px,1440px)}.zc-hero{padding-top:77px}.zc-breadcrumb{padding-top:20px}.zc-hero-grid{padding:22px 0 65px}.zc-hero-copy h1{font-size:clamp(50px,12vw,70px)}.zc-subtitle{margin-bottom:25px}.zc-hero-copy h2{font-size:30px}.zc-intro{font-size:15px}.zc-hero-stamp{display:none}.zc-section{padding:68px 0}.zc-section-head{display:block;margin-bottom:30px}.zc-section-head>p{margin-top:17px}.zc-module-grid{grid-template-columns:1fr;gap:11px}.zc-module{min-height:0;padding:22px}.zc-module h3{margin-top:19px}.zc-story-grid,.zc-insights-grid,.zc-benefits-grid{grid-template-columns:1fr;gap:30px}.zc-story-copy{order:-1}.zc-steps{grid-template-columns:1fr}.zc-step{min-height:0}.zc-step-num{margin-bottom:18px}.zc-benefit-list{grid-template-columns:1fr}.zc-audience-grid{grid-template-columns:1fr 1fr}.zc-audience-grid>div{min-height:80px;padding:13px;gap:9px}.zc-audience-grid strong{font-size:12px}.zc-cta{padding:65px 0}.zc-cta .zc-actions{width:100%}.zc-cta .zc-button{width:100%}}
 @media(max-width:400px){.zc-audience-grid{grid-template-columns:1fr}.zc-actions .zc-button{width:100%}}
+
+/* ZayroConnect key areas and connected workflow */
+.zc-key-areas{padding-top:88px;padding-bottom:92px;background:#f5f9fc}
+.zc-areas-heading{max-width:650px;margin-bottom:34px}
+.zc-areas-heading h2{margin:0;color:#142238;font-family:Georgia,serif;font-size:clamp(39px,4vw,61px);letter-spacing:-.05em;line-height:1.08}
+.zc-areas-heading h2 span{color:#1687bb}
+.zc-areas-heading>p:last-child{margin:13px 0 0;color:#617488;font-size:16px;line-height:1.6}
+.zc-areas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.zc-area{position:relative;overflow:hidden;min-height:270px;padding:25px 24px 31px;border:1px solid #dce7ee;border-radius:17px;background:#fff;box-shadow:0 16px 35px -32px #1b5578;transition:transform .25s,box-shadow .25s,border-color .25s}
+.zc-area:hover{transform:translateY(-5px);border-color:#b7d9e8;box-shadow:0 20px 40px -28px #1b557875}
+.zc-area-icon{display:grid;place-items:center;width:58px;height:58px;margin-bottom:27px;border-radius:15px;background:#e4f2fc;color:#1478b7}
+.zc-area:nth-child(2) .zc-area-icon{background:#e3f7f1;color:#009f91}
+.zc-area:nth-child(3) .zc-area-icon{background:#eeeafb;color:#7656bd}
+.zc-area:nth-child(4) .zc-area-icon{background:#e9f1fc;color:#336ec1}
+.zc-area-label{color:#8095a6;font-size:11px;font-weight:850;letter-spacing:.14em}
+.zc-area h3{margin:11px 0 9px;color:#18314a;font-size:20px;line-height:1.2}
+.zc-area p{margin:0;color:#66798a;font-size:14px;line-height:1.55}
+.zc-area-rule{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#1783bc}
+.zc-area:nth-child(2) .zc-area-rule{background:#0aa99b}.zc-area:nth-child(3) .zc-area-rule{background:#8162c7}.zc-area:nth-child(4) .zc-area-rule{background:#4886d2}
+.zc-process{padding-top:90px;padding-bottom:95px}
+.zc-steps{gap:18px}
+.zc-step{min-height:255px;padding:24px 21px;border-color:#dbe7ee;background:#fff;box-shadow:0 14px 28px -26px #1a5a7e;transition:transform .25s,box-shadow .25s}
+.zc-step:hover{transform:translateY(-4px);box-shadow:0 18px 34px -27px #1a5a7e9c}
+.zc-step:after{left:20px;right:20px;background:linear-gradient(90deg,#1685be,#13a99a)}
+.zc-step-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:7px 0 26px}
+.zc-step-icon{display:grid;place-items:center;width:55px;height:55px;border-radius:13px;background:#e6f3fb;color:#147cbb}
+.zc-step:nth-child(2) .zc-step-icon{background:#e3f7f1;color:#079b93}.zc-step:nth-child(3) .zc-step-icon{background:#f0edfb;color:#745dc0}.zc-step:nth-child(4) .zc-step-icon{background:#e9f1ff;color:#3c79c9}.zc-step:nth-child(5) .zc-step-icon{background:#e6f6f8;color:#128c9c}
+.zc-step-num{margin:0;color:#718fa6;font-size:11px;white-space:nowrap}
+.zc-step>svg{display:none}
+.zc-step h3{margin:0 0 10px;font-size:17px}
+.zc-step-arrow{position:absolute;z-index:1;top:50%;right:-23px;display:grid;place-items:center;width:28px;height:28px;border:1px solid #d2e4ec;border-radius:50%;background:#fff;color:#1885bc;box-shadow:0 3px 12px #18496516;transform:translateY(-50%)}
+@media(max-width:1050px){.zc-areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.zc-step-arrow{display:none}}
+@media(max-width:700px){.zc-key-areas,.zc-process{padding-top:66px;padding-bottom:70px}.zc-areas-grid{grid-template-columns:1fr}.zc-area{min-height:0;padding:22px 22px 28px}.zc-area-icon{margin-bottom:17px}.zc-step{min-height:0}.zc-step-top{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.zc-area,.zc-step{transition:none}.zc-area:hover,.zc-step:hover{transform:none}}
+
+/* Bring the ZayroConnect story sections into one visual rhythm. */
+.zc-modules{padding-bottom:72px}
+.zc-key-areas{padding-top:72px;padding-bottom:48px}
+.zc-key-areas .zc-areas-grid{margin-bottom:0}
+.zc-story{padding-top:52px;padding-bottom:76px;background:linear-gradient(180deg,#f5f9fc 0%,#f1f7fb 100%)}
+.zc-story-grid{position:relative}
+.zc-story-grid:before{content:"";position:absolute;top:-27px;left:0;width:76px;height:3px;border-radius:2px;background:linear-gradient(90deg,#1687bb,#0db1a0)}
+.zc-process{padding-top:76px;padding-bottom:72px}
+.zc-insights{padding-top:76px;padding-bottom:82px}
+.zc-ideal{padding-top:80px;padding-bottom:82px}
+@media(max-width:700px){.zc-modules{padding-bottom:54px}.zc-key-areas{padding-top:54px;padding-bottom:38px}.zc-story{padding-top:46px;padding-bottom:60px}.zc-story-grid:before{top:-20px}.zc-process{padding-top:62px;padding-bottom:60px}.zc-insights,.zc-ideal{padding-top:62px;padding-bottom:65px}}
+
+/* Hero follows the fixed navigation directly after removing the breadcrumb. */
+.zc-hero{padding-top:84px}
+.zc-hero-grid{padding-top:20px;padding-bottom:76px}
+@media(max-width:700px){.zc-hero{padding-top:70px}.zc-hero-grid{padding-top:12px;padding-bottom:58px}}

@@ -7,7 +7,7 @@ import {
   Trash2, Files, FileArchive, FilePlus2, RotateCw, ListOrdered, PenLine,
   KeyRound, EyeOff, FileInput, Presentation, Table2, FileOutput,
   ImageDown, ScanSearch, Scaling,
-  Rocket, ArrowUpRight, Info, Target, CloudUpload, Settings2, Cog, Download, FlaskConical, Factory, UsersRound, Landmark,
+  Rocket, ArrowUpRight, Info, Target, CloudUpload, Settings2, Cog, Download, FileCheck2, FlaskConical, Factory, UsersRound, Landmark,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -63,8 +63,9 @@ const overviewCapabilities = [
 const overviewSteps = [
   { icon: CloudUpload, title: "Upload", detail: "Add a PDF, image or document file." },
   { icon: Settings2, title: "Choose a tool", detail: "Select the action and configure your options." },
-  { icon: Cog, title: "Process", detail: "The tool handles conversion or analysis." },
-  { icon: Download, title: "Download", detail: "Get your finished file instantly." },
+  { icon: Cog, title: "Process", detail: "Run the selected conversion, edit or analysis." },
+  { icon: FileCheck2, title: "Review", detail: "Check the result and make any needed adjustments." },
+  { icon: Download, title: "Download", detail: "Save the finished file to your device." },
 ];
 
 const overviewTeams = [
@@ -132,10 +133,20 @@ export default function ZayroDocX() {
               <div className="zdx-overview-capabilities">{overviewCapabilities.map(({icon: Icon,title,description,tone}) => <div className={`zdx-overview-capability zdx-tone-${tone}`} key={title}><span className="zdx-overview-capability-icon"><Icon aria-hidden="true" /></span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div>
             </div>
 
+            <div className="zdx-key-areas zdx-overview-block">
+              <div className="zdx-overview-heading"><h2>Key Areas</h2><p>Choose the part of your document workflow you want to simplify.</p></div>
+              <div className="zdx-key-areas-grid">
+                <article><span><FileText aria-hidden="true" /></span><small>01 / DOCUMENTS</small><h3>PDF management</h3><p>Merge, split, edit, compress and secure PDFs in one workspace.</p></article>
+                <article><span><ImageIcon aria-hidden="true" /></span><small>02 / VISUALS</small><h3>Image tools</h3><p>Prepare images for sharing with compression, resizing and conversion.</p></article>
+                <article><span><ScanText aria-hidden="true" /></span><small>03 / EXTRACTION</small><h3>OCR and data</h3><p>Read scanned content and turn document details into usable information.</p></article>
+                <article><span><Sparkles aria-hidden="true" /></span><small>04 / INTELLIGENCE</small><h3>AI assistance</h3><p>Summarize long files and move through document tasks with less manual effort.</p></article>
+              </div>
+            </div>
+
             <div className="zdx-overview-bottom">
               <div className="zdx-overview-block">
-                <div className="zdx-overview-heading"><h2>How It Works</h2><p>From upload to finished file in four clear steps.</p></div>
-                <ol className="zdx-overview-steps">{overviewSteps.map(({icon: Icon,title,detail},index) => <li key={title}><span className="zdx-overview-step-icon"><Icon aria-hidden="true" /></span><strong>{index + 1}. {title}</strong><p>{detail}</p></li>)}</ol>
+                <div className="zdx-overview-heading"><h2>How It Works</h2><p>Upload, process and review your file in one simple flow.</p></div>
+                <ol className="zdx-overview-steps">{overviewSteps.map(({icon: Icon,title,detail},index) => <li key={title}><div className="zdx-overview-step-top"><span className="zdx-overview-step-icon"><Icon aria-hidden="true" /></span><span className="zdx-overview-step-number">STEP {String(index + 1).padStart(2, "0")}</span></div><strong>{title}</strong><p>{detail}</p></li>)}</ol>
               </div>
               <div className="zdx-overview-block">
                 <div className="zdx-overview-heading"><h2>Benefits</h2></div>

@@ -6,3 +6,8 @@
 @media(max-width:1050px){.zi-feature-grid{grid-template-columns:repeat(2,1fr)}.zi-cta-grid{align-items:start;flex-direction:column}.zi-cta .zi-actions{margin:0}}
 @media(max-width:700px){.zi-about-grid,.zi-why-grid,.zi-purpose-grid,.zi-network-grid{grid-template-columns:1fr;gap:30px}.zi-purpose ul{grid-template-columns:1fr}.zi-feature-grid{grid-template-columns:1fr}.zi-feature{min-height:0;padding:22px}.zi-cta{padding:65px 0}.zi-cta .zi-actions{width:100%}.zi-cta .zi-button{width:100%}}
 
+
+/* Hero spacing after breadcrumb removal. */
+.zi-hero{padding-top:84px}
+.zi-hero-grid{padding-top:20px;padding-bottom:76px}
+@media(max-width:700px){.zi-hero{padding-top:70px}.zi-hero-grid{padding-top:12px;padding-bottom:58px}}

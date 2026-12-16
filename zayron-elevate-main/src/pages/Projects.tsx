@@ -11,7 +11,7 @@ import imgDeck from "@/assets/zayrodeck-card.webp";
 import imgInvoice from "@/assets/zayroinvoice-card.webp";
 import imgPlay from "@/assets/zayroplay-card.webp";
 import imgLogX from "@/assets/prod-zayrologx.png";
-import imgAcademy from "@/assets/prod-zayroacademy.png";
+import imgAcademy from "@/assets/zayroacademy-card-v2.png";
 import imgQVault from "@/assets/product-qvault-concept.webp";
 import imgOcr from "@/assets/product-ocr-engine-concept.webp";
 import imgSentra from "@/assets/product-sentra-concept.webp";
@@ -35,7 +35,7 @@ type Product = {
 const currentProducts: Product[] = [
   {
     name: "ZayroDocX", category: "Document intelligence", status: "Live",
-    description: "One browser workspace for 39 PDF, image and AI tools. Merge, convert, edit and protect files, extract text with OCR, and get help understanding documents.",
+    description: "An all-in-one AI-powered workspace for PDF, image and document intelligence. Create, convert, edit and secure documents, extract information with OCR, and simplify document workflows with intelligent AI tools.",
     image: imgDocX, features: ["39 tools", "OCR", "AI assistance"], href: "/projects/zayrodocx",
   },
   {
@@ -59,18 +59,18 @@ const currentProducts: Product[] = [
     image: imgPlay, features: ["Interactive", "In-house", "Product engineering"], href: "/projects/zayroplay",
   },
   {
-    name: "ZayroLogX", category: "Regulated operations", status: "In progress",
-    description: "Electronic GMP equipment logbooks for usage, assignments, maintenance, approvals, audit trails and inspection-ready reporting.",
-    image: imgLogX, features: ["eLogbooks", "Equipment", "Audit trail"], contain: true,
-  },
-  {
     name: "ZayroAcademy", category: "Learning", status: "Live",
-    description: "Practical video lessons, notes, exercises, chapter exams and verifiable certificates for career-focused learning.",
-    image: imgAcademy, features: ["Courses", "Practice", "Certificates"], href: "https://zayroacademy.tech/", contain: true,
+    description: "Structured learning, practical exercises, student evaluation and guidance for career-focused skill development.",
+    image: imgAcademy, features: ["Learn", "Practice", "Get evaluated"], href: "/projects/zayroacademy",
   },
 ];
 
 const pharmaConcepts = [
+  {
+    name: "ZayroLogX", category: "Regulated operations", image: imgLogX,
+    description: "Electronic GMP equipment logbooks for usage, assignments, maintenance, approvals, audit trails and inspection-ready reporting.",
+    features: ["eLogbooks", "Equipment", "Audit trail"],
+  },
   {
     name: "ZayroQVault", category: "Controlled documents", image: imgQVault,
     description: "A secure document workflow for creation, review, approval, electronic signatures and retrieval, with version and audit history.",
@@ -194,19 +194,19 @@ const Projects = () => {
         <div className="projects-container">
           <div className="projects-section-heading projects-section-heading--dark">
             <div><p className="projects-kicker"><span /> 02 / PHARMA PRODUCT CONCEPTS</p><h2 id="concepts-heading">Designed for regulated work</h2></div>
-            <p>Seven ideas for document control, data integrity and traceability. Concept imagery illustrates each proposed workflow.</p>
+            <p>Eight regulated workflow solutions covering equipment logbooks, document control, data integrity and traceability.</p>
           </div>
           <div className="projects-concept-grid">
             {pharmaConcepts.map((product, index) => (
               <article className="projects-concept" key={product.name}>
-                <div className="projects-concept__image"><img src={product.image} alt={`Concept illustration for ${product.name}`} loading="lazy" /></div>
+                <div className="projects-concept__image"><img src={product.image} alt={`${product.name} regulated workflow illustration`} loading="lazy" /></div>
                 <div className="projects-concept__body">
-                  <div className="projects-concept__top"><span>{String(index + 1).padStart(2, "0")} / 07</span><span>CONCEPT</span></div>
+                  <div className="projects-concept__top"><span>{String(index + 1).padStart(2, "0")} / {String(pharmaConcepts.length).padStart(2, "0")}</span><span>{product.name === "ZayroLogX" ? "IN PROGRESS" : "CONCEPT"}</span></div>
                   <p className="projects-card__category">{product.category}</p>
                   <h3>{product.name}</h3>
                   <p>{product.description}</p>
                   <div className="projects-concept__features">{product.features.map((feature) => <span key={feature}>{feature}</span>)}</div>
-                  <Link to="/contact" className="projects-text-link">Discuss this concept <ArrowUpRight size={17} /></Link>
+                  <Link to="/contact" className="projects-text-link">{product.name === "ZayroLogX" ? "Ask about ZayroLogX" : "Discuss this concept"} <ArrowUpRight size={17} /></Link>
                 </div>
               </article>
             ))}

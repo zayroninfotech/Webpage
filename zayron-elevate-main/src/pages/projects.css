@@ -601,3 +601,6 @@
 .projects-section--current .projects-card { color: inherit; text-decoration: none; cursor: pointer; }
 .projects-section--current .projects-card:focus-visible { outline: 3px solid #e63946; outline-offset: 3px; }
 .projects-section--current .projects-card__body { min-height: 175px; }
+
+/* Eight cards form four complete rows after moving ZayroLogX. */
+.projects-concept:last-child{grid-column:auto}
