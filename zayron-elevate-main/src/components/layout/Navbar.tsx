@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, Mail, Home, Send, ChevronRight, Info, Briefcase, GraduationCap, FolderOpen, Star } from "lucide-react";
+import { Menu, X, Phone, Mail, Send, ChevronRight, Info, Briefcase, GraduationCap, FolderOpen, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 const logo = "/logo1_cropped.png";
 
 const navLinks = [
-  { name: "Home", path: "/", icon: Home },
   { name: "About Us", path: "/about", icon: Info },
   { name: "Services", path: "/services", icon: Briefcase },
   { name: "Academic", path: "/academic", icon: GraduationCap },
@@ -21,8 +20,15 @@ export const Navbar = () => {
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [location.pathname]);
+    const hasSections = location.pathname === "/services" || location.pathname === "/academic";
+    const section = hasSections && location.hash && document.getElementById(location.hash.slice(1));
+    if (section) {
+      section.focus({ preventScroll: true });
+      section.scrollIntoView({ behavior: "instant" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [location]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);

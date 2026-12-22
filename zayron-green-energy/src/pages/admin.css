@@ -1,0 +1,115 @@
+.admin h1 {
+  font-size: clamp(34px, 3.45vw, 58px);
+}
+.admin-login {
+  min-height: calc(100svh - var(--header));
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  padding: 6%;
+  background:
+    linear-gradient(90deg, #05364422, #092d55ad),
+    url(/wind1920.webp) center/cover;
+}
+.admin-login > div,
+.admin:not(.admin-login) form {
+  background: white;
+  width: min(100%, 480px);
+  box-shadow: 0 12px 60px #012c4026;
+  border-radius: 24px;
+  padding: clamp(24px, 3.4vw, 52px);
+}
+.admin-login > div > svg {
+  width: 47px;
+  height: 47px;
+  padding: 11px;
+  border-radius: 14px;
+  background: #e0f5e2;
+  color: var(--pine);
+  margin-bottom: 30px;
+}
+.admin-login h1 {
+  font-size: clamp(28px, 2.5vw, 42px);
+}
+.admin form {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+.admin .row {
+  gap: 8px;
+  margin: 28px 0;
+  padding: 14px;
+  background: var(--tint);
+  border-radius: 20px;
+}
+.admin button {
+  font-size: 14px;
+  min-height: 40px;
+  padding: 11px 16px;
+  gap: 8px;
+  text-transform: capitalize;
+}
+.admin .row button {
+  color: var(--navy);
+  background: white;
+}
+.admin .row button:is(:hover, [aria-pressed="true"]) {
+  background: var(--ink);
+  color: white;
+}
+.admin article {
+  margin-top: 18px;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.admin article h3 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.admin article p {
+  white-space: pre-line;
+  margin-block: 12px;
+}
+.admin article button:last-child {
+  background: #ffebe9;
+  color: #972d1b;
+}
+.admin select {
+  max-width: 360px;
+}
+.admin > select {
+  display: inline-block;
+  margin: 0 12px 14px 0;
+}
+.admin:not(.admin-login) form {
+  width: 100%;
+  border: 1px solid var(--rule);
+  box-shadow: none;
+  background: var(--tint);
+  grid-template-columns: 1fr 1fr;
+}
+.admin form h3 {
+  grid-column: 1/-1;
+}
+.admin label {
+  text-transform: capitalize;
+}
+.admin [role="status"] {
+  color: var(--pine);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+@media (max-width: 690px) {
+  .admin:not(.admin-login) form {
+    grid-template-columns: 1fr;
+  }
+  .admin-login {
+    justify-items: center;
+  }
+  .admin article {
+    padding: 16px;
+  }
+}

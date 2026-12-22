@@ -20,6 +20,7 @@ import academicHeroImg from "@/assets/academic-hero.png";
 const programs = [
   {
     icon: BookOpen,
+    id: "guidance",
     title: "Project Guidance",
     description:
       "Industry-oriented technical project guidance for diploma, undergraduate, and postgraduate students.",
@@ -33,6 +34,7 @@ const programs = [
   },
   {
     icon: Briefcase,
+    id: "internships",
     title: "Internship Programs",
     description:
       "Structured internships providing hands-on exposure to real-time industry projects.",
@@ -46,6 +48,7 @@ const programs = [
   },
   {
     icon: GraduationCap,
+    id: "training",
     title: "Professional Training",
     description:
       "Technology-focused training delivered by experienced industry professionals.",
@@ -310,12 +313,14 @@ const Academic = () => {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {programs.map((program, index) => (
                 <motion.div
-                  key={program.title}
+                  key={program.id}
+                  id={program.id}
+                  tabIndex={-1}
                   initial={{ opacity: 0, y: 32 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.55, delay: index * 0.1 }}
-                  className="bg-white rounded-2xl overflow-hidden border border-slate-100 hover:border-[#E63946]/30 shadow-sm hover:shadow-lg transition-all duration-300 group"
+                  className="scroll-mt-32 target:ring-2 target:ring-[#E63946] bg-white rounded-2xl overflow-hidden border border-slate-100 hover:border-[#E63946]/30 shadow-sm hover:shadow-lg transition-all duration-300 group"
                 >
                   {/* Red accent bar */}
                   <div className="h-1 w-full bg-[#E63946]" />

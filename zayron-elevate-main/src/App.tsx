@@ -16,6 +16,7 @@ import ZayroDeck from "./pages/ZayroDeck";
 import ZayroInvoice from "./pages/ZayroInvoice";
 import ZayroPlay from "./pages/ZayroPlay";
 import ZayroAcademy from "./pages/ZayroAcademy";
+import PharmaSolution from "./pages/PharmaSolution";
 import NotFound from "./pages/NotFound";
 import { SeoManager } from "./components/SeoManager";
 import "./loader.css";
@@ -67,6 +68,7 @@ const App = () => {
               <Route path="/projects/zayroinvoice" element={<ZayroInvoice />} />
               <Route path="/projects/zayroplay" element={<ZayroPlay />} />
               <Route path="/projects/zayroacademy" element={<ZayroAcademy />} />
+              <Route path="/projects/solutions/:slug" element={<PharmaSolution />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
         </BrowserRouter>

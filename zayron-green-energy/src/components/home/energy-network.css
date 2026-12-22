@@ -1,0 +1,496 @@
+.energy-network {
+  --sky: #c5ebfc;
+  --horizon: #fff9de;
+  --air-speed: 4.8s;
+  --cloud-speed: 42s;
+  color: var(--navy);
+  background: linear-gradient(180deg, #fff6, transparent 35%), var(--sky);
+  isolation: isolate;
+  overflow: hidden;
+  scroll-margin-top: -16px;
+  transition:
+    background-color 0.55s,
+    color 0.4s;
+}
+.energy-network[data-weather="windy"] {
+  --sky: #aad6eb;
+  --horizon: #e6f3fa;
+  --air-speed: 1.75s;
+  --cloud-speed: 14s;
+}
+.energy-network[data-weather="evening"] {
+  --sky: #19366d;
+  --horizon: #ffb991;
+  background-image: linear-gradient(180deg, #091d43a8, transparent 35%);
+  color: white;
+}
+.valley-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(32px, 3.35vw, 64px);
+}
+.valley-header .kicker {
+  margin-bottom: 10px;
+  color: #176454;
+}
+.valley-header h2 {
+  font-size: clamp(32px, 3.05vw, 56px);
+  letter-spacing: -0.035em;
+}
+.valley-header p {
+  font-size: clamp(14px, 1.1vw, 19px);
+  color: #294e67;
+  line-height: 1.48;
+  margin-top: 12px;
+  max-width: none;
+}
+[data-weather="evening"] .valley-header .kicker {
+  color: #a4edda;
+}
+[data-weather="evening"] .valley-header p {
+  color: #e2f0ff;
+}
+.valley-tools,
+.valley-weather,
+.valley-tools button {
+  display: flex;
+  align-items: center;
+}
+.valley-tools {
+  flex: none;
+  gap: 12px;
+  color: var(--navy);
+}
+.valley-weather,
+.valley-labels,
+.valley-pause {
+  border: 1px solid #ffffffc7;
+  border-radius: 40px;
+  background: #fffffff0;
+  box-shadow: 0 5px 18px #24588a12;
+}
+.valley-weather {
+  padding: 5px;
+  gap: 2px;
+}
+.valley-tools button {
+  justify-content: center;
+  border-radius: 32px;
+  gap: 7px;
+  height: 42px;
+  padding: 0 clamp(13px, 1.18vw, 22px);
+  font-size: 14px;
+  font-weight: 650;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    transform 0.2s;
+}
+.valley-tools svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.15;
+}
+.valley-tools button:hover {
+  background: #e1f5fe;
+}
+.valley-tools button:active {
+  transform: scale(0.96);
+}
+.valley-tools button[aria-pressed="true"] {
+  background: var(--navy);
+  color: white;
+}
+.valley-tools button[aria-pressed="true"] svg {
+  color: #ffc141;
+}
+[data-weather="windy"] .valley-tools [aria-pressed="true"] svg {
+  color: #8fe2ff;
+}
+[data-weather="evening"] .valley-tools [aria-pressed="true"] svg {
+  color: #ffe69f;
+  fill: currentColor;
+}
+.valley-tools :is(.valley-pause, .valley-labels) {
+  height: 52px;
+  width: 52px;
+  padding: 0;
+}
+.valley-pause svg {
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+.valley-panorama {
+  position: relative;
+  margin: 10px auto 0;
+}
+.valley-art {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 8/3;
+  background: linear-gradient(
+    transparent 0%,
+    var(--horizon) 40%,
+    var(--horizon) 55%,
+    #69a75b 56%
+  );
+}
+.valley-art > *,
+.valley-land > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.valley-art > svg {
+  overflow: visible;
+  pointer-events: none;
+}
+.valley-land {
+  touch-action: pan-y;
+}
+.valley-land canvas {
+  cursor: grab;
+}
+.valley-land canvas:active {
+  cursor: grabbing;
+}
+.valley-night,
+.storm-cloud {
+  opacity: 0;
+}
+.valley-sun,
+.valley-night,
+.valley-beams,
+.valley-clouds,
+.valley-ranges,
+.storm-cloud {
+  transition:
+    opacity 0.6s,
+    filter 0.6s;
+}
+.valley-clouds {
+  animation: valley-drift var(--cloud-speed) ease-in-out infinite alternate;
+}
+.valley-birds {
+  animation: valley-drift 19s ease-in-out infinite alternate-reverse;
+}
+.valley-rays {
+  transform-origin: 350px 92px;
+  animation: valley-radiate 48s linear infinite;
+}
+.valley-beams {
+  pointer-events: none;
+}
+.sun-drop {
+  stroke: #fffacf;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 8 92;
+  animation: valley-flow 2.6s ease-in infinite;
+}
+.wind-stream {
+  stroke-dasharray: 21 37 9 33;
+  animation: valley-flow var(--air-speed) linear infinite;
+}
+[data-weather="windy"] .valley-sun {
+  opacity: 0.55;
+}
+[data-weather="windy"] .valley-beams {
+  opacity: 0.16;
+}
+[data-weather="windy"] .storm-cloud {
+  opacity: 1;
+}
+[data-weather="windy"] .valley-clouds {
+  filter: drop-shadow(0 5px 4px #567b9e19);
+}
+[data-weather="evening"] :is(.valley-sun, .valley-beams, .valley-birds) {
+  opacity: 0;
+}
+[data-weather="evening"] .valley-night {
+  opacity: 1;
+}
+[data-weather="evening"] .valley-clouds {
+  opacity: 0.25;
+}
+[data-weather="evening"] .valley-ranges {
+  filter: hue-rotate(48deg) brightness(0.63) saturate(0.81);
+}
+.energy-network.is-paused .valley-art * {
+  animation-play-state: paused;
+}
+@keyframes valley-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes valley-radiate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes valley-drift {
+  from {
+    transform: translateX(-3%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+
+.valley-pins {
+  pointer-events: none;
+}
+.valley-pin {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #0b3650;
+  font-size: clamp(12px, 0.96vw, 16px);
+  font-weight: 650;
+  white-space: nowrap;
+  line-height: 1;
+}
+.valley-pin span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 22px;
+  padding: 9px 12px 9px 14px;
+  box-shadow: 0 3px 15px #15375030;
+  background: #fffffff2;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.valley-pin svg {
+  width: 14px;
+  height: 14px;
+}
+.valley-pin::after {
+  content: "";
+  width: 2px;
+  height: clamp(16px, 1.55vw, 30px);
+  background: white;
+  box-shadow: 0 1px 6px #12345a38;
+}
+.valley-pin::before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  width: 12px;
+  height: 12px;
+  background: var(--pin, #149070);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #ffffff54,
+    0 1px 8px #1537505c;
+}
+.valley-pin:is(:hover, :focus-visible) span {
+  color: white;
+  background: var(--navy);
+  transform: translateY(-3px);
+}
+.valley-pins[hidden] {
+  display: none;
+}
+.pin-solar {
+  left: var(--solar-x, 19%);
+  top: var(--solar-y, 57.5%);
+  --pin: #ed9305;
+}
+.pin-wind {
+  left: var(--wind-x, 63.3%);
+  top: var(--wind-y, 36.25%);
+  --pin: #0681c6;
+}
+.pin-wind span {
+  position: relative;
+  left: 63%;
+}
+.pin-hybrid {
+  left: var(--hybrid-x, 45.91%);
+  top: var(--hybrid-y, 49.2%);
+}
+.pin-storage {
+  left: var(--storage-x, 42.5%);
+  top: var(--storage-y, 66.1%);
+}
+@media (min-width: 701px) {
+  .pin-storage span {position:relative;right:46%}
+}
+.pin-grid {
+  left: var(--grid-x, 82.2%);
+  top: var(--grid-y, 58%);
+}
+@media (max-width: 1100px) {
+  .valley-header {
+    width: 92%;
+    gap: 16px;
+  }
+  .valley-header p {
+    max-width: 52ch;
+    min-height: 3em;
+  }
+  .valley-tools {
+    gap: 8px;
+  }
+  .valley-tools button {
+    height: 38px;
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  .valley-tools :is(.valley-pause, .valley-labels) {
+    width: 46px;
+    height: 46px;
+  }
+  .valley-pin span {
+    padding: 7px 9px;
+    gap: 4px;
+  }
+}
+@media (max-width: 900px) {
+  .valley-header {
+    display: grid;
+    text-align: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .valley-header p {
+    margin: 10px auto 0;
+  }
+  .valley-tools,
+  .valley-header .kicker {
+    justify-content: center;
+  }
+  .valley-art {
+    width: 115%;
+    left: -7.5%;
+  }
+  .valley-panorama {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .valley-header h2 {
+    font-size: clamp(26px, 7.35vw, 36px);
+  }
+  .valley-header p {
+    min-height: 3em;
+    text-wrap: balance;
+  }
+  .valley-header .kicker {
+    font-size: 10px;
+  }
+  .valley-art {
+    width: 129%;
+    left: -14.5%;
+  }
+  .valley-pin {
+    font-size: 11px;
+  }
+  .valley-pin span {
+    padding: 6px 8px;
+  }
+  .valley-pin svg {
+    display: none;
+  }
+  .valley-pin::after {
+    height: 12px;
+  }
+  .valley-pin::before {
+    width: 9px;
+    height: 9px;
+  }
+  .valley-tools button {
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .valley-tools svg {
+    width: 16px;
+    height: 16px;
+  }
+  .valley-weather {
+    padding: 3px;
+    gap: 0;
+  }
+}
+@media (max-width: 540px) {
+  .valley-panorama {
+    margin-top: 28px;
+  }
+  .valley-art {
+    width: 140%;
+    left: -20%;
+  }
+  .valley-tools button {
+    padding-inline: 7px;
+  }
+  .valley-pin {
+    min-width: 36px;
+    min-height: 36px;
+    justify-content: flex-end;
+  }
+  .pin-solar {
+    left: 25%;
+  }
+  .pin-grid {
+    left: 77%;
+  }
+  .pin-wind span {
+    left: 0;
+  }
+}
+@media (max-width: 360px) {
+  .valley-tools {
+    gap: 4px;
+  }
+  .valley-tools button {
+    padding-inline: 6px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .valley-tools :is(.valley-pause, .valley-labels) {
+    width: 40px;
+    height: 40px;
+  }
+  .valley-pin {
+    font-size: 10px;
+  }
+  .valley-pin span {
+    padding: 5px;
+  }
+}
+
+@media (max-width: 700px) {
+  .valley-tools {
+    gap: 5px;
+  }
+  .valley-tools :is(.valley-pause, .valley-labels) {
+    width: 41px;
+    height: 41px;
+  }
+  .valley-tools button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .valley-tools .valley-weather svg {
+    display: none;
+  }
+  .valley-tools .valley-weather button {
+    padding-inline: 9px;
+  }
+}

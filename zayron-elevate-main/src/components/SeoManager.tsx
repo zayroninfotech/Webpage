@@ -64,6 +64,38 @@ const META: Record<string, { title: string; description: string }> = {
     description:
       "Explore ZayroAcademy for structured learning, practical exercises, student evaluation, skill development and career guidance.",
   },
+  "/projects/solutions/zayrologx": {
+    title: "ZayroLogX | Pharma Solution by Zayron Infotech",
+    description: "Explore ZayroLogX, a Zayron Infotech concept for electronic logbooks and digital execution.",
+  },
+  "/projects/solutions/zayroqvault": {
+    title: "ZayroQVault | Pharma Solution by Zayron Infotech",
+    description: "Explore ZayroQVault, a Zayron Infotech concept for controlled document workflows and e-signatures.",
+  },
+  "/projects/solutions/zayro-ocr-engine": {
+    title: "Zayro OCR Engine | Pharma Solution by Zayron Infotech",
+    description: "Explore Zayro OCR Engine, a Zayron Infotech concept for OCR and structured document extraction.",
+  },
+  "/projects/solutions/zayrosentra": {
+    title: "ZayroSentra | Pharma Solution by Zayron Infotech",
+    description: "Explore ZayroSentra, a Zayron Infotech concept for GxP audit trail and data integrity monitoring.",
+  },
+  "/projects/solutions/zayrotrack": {
+    title: "ZayroTrack | Pharma Solution by Zayron Infotech",
+    description: "Explore ZayroTrack, a Zayron Infotech concept for product serialization and traceability.",
+  },
+  "/projects/solutions/zayrotrackx": {
+    title: "ZayroTrackX | Pharma Solution by Zayron Infotech",
+    description: "Explore ZayroTrackX, a Zayron Infotech concept for API material traceability.",
+  },
+  "/projects/solutions/zayrox-tracker": {
+    title: "ZayroX-Tracker | Pharma Solution by Zayron Infotech",
+    description: "Explore ZayroX-Tracker, a Zayron Infotech concept for vendor and asset records.",
+  },
+  "/projects/solutions/zayroai-document-auditor": {
+    title: "ZayroAI Document Auditor | Pharma Solution by Zayron Infotech",
+    description: "Explore ZayroAI Document Auditor, a Zayron Infotech concept for AI-assisted regulated document review.",
+  },
   "/contact": {
     title: "Contact Us | Zayron Infotech Pvt. Ltd., Kakinada",
     description:

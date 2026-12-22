@@ -309,11 +309,13 @@ const Services = () => {
               return (
               <motion.div
                 key={service.id}
+                id={service.id}
+                tabIndex={-1}
                 initial={{ opacity: 0, y: 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className={`grid lg:grid-cols-2 gap-0 items-stretch ${
+                className={`grid scroll-mt-32 lg:grid-cols-2 gap-0 items-stretch ${
                   index !== services.length - 1 ? "border-b border-slate-100" : ""
                 }`}
               >
