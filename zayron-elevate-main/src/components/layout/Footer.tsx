@@ -70,7 +70,7 @@ export const Footer = () => (
       <div className="site-footer__identity">
         <Link to="/" className="site-footer__brand" aria-label="Zayron Infotech home">
           <img src="/logo1_cropped.png" alt="" loading="lazy" />
-          <span>Zayron <b>Infotech</b></span>
+          <span className="site-footer__brand-copy"><span>Zayron <b>Infotech</b></span><small>Products &middot; Technology &middot; Business Solutions</small></span>
         </Link>
         <p>We build software for businesses and help teams test, secure and manage their systems.</p>
         <address>

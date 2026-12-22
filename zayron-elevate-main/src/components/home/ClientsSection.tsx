@@ -31,7 +31,6 @@ export const ClientsSection = () => (
         ))}
       </div>)}
       </div></div>
-      <div className="z-clients__note"><span>BUILT ON TRUST</span><p>Thoughtful technology. Dependable delivery.</p></div>
     </div>
   </section>
 );

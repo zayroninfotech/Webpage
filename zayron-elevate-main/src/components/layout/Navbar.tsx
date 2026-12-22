@@ -76,7 +76,7 @@ export const Navbar = () => {
                     <span className="text-[#111111]">Zayron</span>{" "}
                     <span style={{ color: "#E63946" }}>Infotech</span>
                   </span>
-                  <span className="hidden xl:block text-[9px] text-slate-400 tracking-[0.14em] uppercase font-medium mt-0.5 whitespace-nowrap">
+                  <span className="block max-w-[190px] sm:max-w-none text-[7px] sm:text-[8px] xl:text-[9px] text-slate-400 tracking-[0.1em] uppercase font-medium mt-1 leading-relaxed">
                     Products &middot; Technology &middot; Business Solutions
                   </span>
                 </div>
